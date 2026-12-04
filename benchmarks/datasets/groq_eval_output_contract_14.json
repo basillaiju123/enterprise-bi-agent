@@ -1,0 +1,92 @@
+{
+  "title": "Orka.ai focused output-contract regression",
+  "version": 2,
+  "database": "data/sample_warehouse.duckdb",
+  "note": "14 previously failed cases from the 100-question benchmark. Gold SQL and question wording are unchanged.",
+  "cases": [
+    {
+      "id": "G001",
+      "category": "sql_generation",
+      "question": "How many customers are in the customer database?",
+      "gold_sql": "SELECT COUNT(*) AS customer_count FROM customers;"
+    },
+    {
+      "id": "G008",
+      "category": "sql_generation",
+      "question": "List the products in the Electronics category.",
+      "gold_sql": "SELECT product_name FROM products WHERE category = 'Electronics' ORDER BY product_name;"
+    },
+    {
+      "id": "G013",
+      "category": "sql_generation",
+      "question": "Count orders placed during June 2025.",
+      "gold_sql": "SELECT COUNT(*) AS order_count FROM orders WHERE order_date >= DATE '2025-06-01' AND order_date < DATE '2025-07-01';"
+    },
+    {
+      "id": "G015",
+      "category": "sql_generation",
+      "question": "How many customers signed up during May 2025?",
+      "gold_sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE signup_date >= DATE '2025-05-01' AND signup_date < DATE '2025-06-01';"
+    },
+    {
+      "id": "G024",
+      "category": "execution_correctness",
+      "question": "Calculate revenue from completed orders only.",
+      "gold_sql": "SELECT SUM(oi.quantity * p.price) AS revenue FROM orders o JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed';"
+    },
+    {
+      "id": "G035",
+      "category": "rag_grounding",
+      "question": "How many distinct customers have placed completed orders?",
+      "gold_sql": "SELECT COUNT(DISTINCT customer_id) AS customer_count FROM orders WHERE status = 'Completed';"
+    },
+    {
+      "id": "G052",
+      "category": "sql_generation",
+      "question": "How many customers signed up before April 1, 2025?",
+      "gold_sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE signup_date < DATE '2025-04-01';"
+    },
+    {
+      "id": "G054",
+      "category": "sql_generation",
+      "question": "What is the total number of order item records?",
+      "gold_sql": "SELECT COUNT(*) AS order_item_count FROM order_items;"
+    },
+    {
+      "id": "G057",
+      "category": "execution_correctness",
+      "question": "Show total quantity ordered for each product, including products never ordered.",
+      "gold_sql": "SELECT p.product_name, COALESCE(SUM(oi.quantity), 0) AS total_quantity FROM products p LEFT JOIN order_items oi ON p.product_id = oi.product_id GROUP BY p.product_id, p.product_name ORDER BY p.product_name;"
+    },
+    {
+      "id": "G086",
+      "category": "edge_cases",
+      "question": "How many orders were placed before June 1, 2025?",
+      "gold_sql": "SELECT COUNT(*) AS order_count FROM orders WHERE order_date < DATE '2025-06-01';"
+    },
+    {
+      "id": "G087",
+      "category": "edge_cases",
+      "question": "Show products priced above 1000.",
+      "gold_sql": "SELECT product_name, price FROM products WHERE price > 1000 ORDER BY price DESC, product_name;"
+    },
+    {
+      "id": "G092",
+      "category": "edge_cases",
+      "question": "Count customers whose signup date is in May 2025.",
+      "gold_sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE signup_date >= DATE '2025-05-01' AND signup_date < DATE '2025-06-01';"
+    },
+    {
+      "id": "G098",
+      "category": "edge_cases",
+      "question": "Count distinct customers with at least one item in a completed order.",
+      "gold_sql": "SELECT COUNT(DISTINCT o.customer_id) AS customer_count FROM orders o JOIN order_items oi ON o.order_id = oi.order_id WHERE o.status = 'Completed';"
+    },
+    {
+      "id": "G100",
+      "category": "edge_cases",
+      "question": "Return the number of products in the category named Garden, including zero if none exist.",
+      "gold_sql": "SELECT COUNT(*) AS product_count FROM products WHERE category = 'Garden';"
+    }
+  ]
+}
