@@ -1,4 +1,4 @@
-﻿from groq import Groq, RateLimitError, APITimeoutError
+from groq import Groq, RateLimitError, APITimeoutError
 from dotenv import load_dotenv
 from langfuse import observe
 import os
@@ -157,7 +157,14 @@ SQL GENERATION RULES:
 - When a question asks for a count of distinct items within a group, count the distinct item identifier and return the count as a metric; do not list the individual item names instead.
 - When a retrieved SQL example closely matches the user question and demonstrates the intended result grain and aggregation, follow that example unless the question explicitly requests a different output.
 - For aggregate expressions, always use a descriptive snake_case alias. Derive the alias from the metric phrase in the question, preserving meaningful qualifiers such as status, time period, and entity. Do not discard a qualifier and fall back to a generic alias such as order_count when the question asks for completed or cancelled orders.
+- Use stable entity-based aliases for simple counts: counting customers -> customer_count, orders -> order_count, products -> product_count, and order-item records -> order_item_count. Keep these aliases even when the counted entities are filtered by date, country, category, or status, unless the question explicitly names a distinct business metric (for example, completed_orders).
+- For a scalar revenue calculation, use revenue when the question asks for revenue and a status/date condition merely restricts the rows included. Use a qualified alias such as completed_revenue only when the requested metric itself is explicitly named as completed revenue or retrieved business knowledge defines that exact metric name.
+- For grouped quantity totals, use total_quantity when the question asks for total quantity; use units_ordered or units_sold only when the question asks for units ordered or units sold and retrieved examples establish that convention.
+- Prefer canonical metric names over aliases that repeat filter wording or paraphrase the entity (for example, customer_count rather than customers_signed_up_may_2025, order_count rather than june_2025_orders, and product_count rather than garden_product_count).
 - Prefer the question's metric wording for aliases (for example, "average quantity" -> average_quantity, "latest order date" -> latest_order_date, and "maximum price" -> maximum_price).
+- A column used only in WHERE, JOIN, GROUP BY, or ORDER BY is not automatically an output column. Do not project filter columns, join keys, IDs, or other descriptive attributes unless the question explicitly asks to display them. For a request to list products in a category, return product_name only unless additional attributes are requested; for products above a price threshold, return product_name and price unless other fields are requested.
+- For count questions, return only the requested count metric; do not add entity identifiers or descriptive columns.
+- For empty-result queries, preserve the requested projection exactly; an empty result does not justify adding extra columns.
 - When a question requests both maximum and minimum values, alias each aggregate using the full metric wording, such as maximum_price and minimum_price, in the requested output order.
 - For questions asking for orders with the earliest or latest date, return only order_id and order_date when those are the requested fields. Use a MIN or MAX scalar subquery and equality so all tied orders are retained; do not add customer_id or status.
 - For questions asking for records with no matching related rows, return only the requested entity field when no other output attributes are requested. Do not add descriptive columns merely because they are available in the joined table.
