@@ -117,15 +117,25 @@ def test_rrf_fusion_order_and_scores(monkeypatch, semantic_order, lexical_order)
     client = install_fakes(monkeypatch, semantic_order, lexical_order)
     expected_order, expected_scores = expected_rrf_order(semantic_order, lexical_order)
 
-    results = retriever.retrieve_knowledge("test retrieval question", top_k=4)
+    results = retriever.retrieve_knowledge(
+        "test retrieval question", top_k=2, schema_top_k=2
+    )
 
-    assert [item["source"] if item["type"] == "schema" else item["text"] for item in []] == []
     actual_ids = [
         next(doc["id"] for doc in DOCS if doc["text"] == item["text"])
         for item in results
     ]
-    assert actual_ids == expected_order
-    for item, document_id in zip(results, expected_order):
+    expected_schema = [
+        document_id for document_id in expected_order
+        if next(doc for doc in DOCS if doc["id"] == document_id)["type"] == "schema"
+    ]
+    expected_supporting = [
+        document_id for document_id in expected_order
+        if next(doc for doc in DOCS if doc["id"] == document_id)["type"] != "schema"
+    ]
+    expected_partitioned_order = expected_schema + expected_supporting
+    assert actual_ids == expected_partitioned_order
+    for item, document_id in zip(results, expected_partitioned_order):
         assert item["score"] == pytest.approx(expected_scores[document_id])
     assert client.closed is True
     assert client.queries[0]["limit"] == len(DOCS)
@@ -140,7 +150,9 @@ def test_top_k_returns_requested_number_or_available_documents(monkeypatch, top_
 
     results = retriever.retrieve_knowledge("top k test", top_k=top_k)
 
-    assert len(results) == min(top_k, len(DOCS))
+    schema_count = sum(doc["type"] == "schema" for doc in DOCS)
+    supporting_count = len(DOCS) - schema_count
+    assert len(results) == min(8, schema_count) + min(top_k, supporting_count)
     assert all({"score", "semantic_score", "semantic_rank", "lexical_rank", "type", "source", "text"} <= set(item) for item in results)
 
 
