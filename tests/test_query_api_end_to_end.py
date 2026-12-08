@@ -29,7 +29,7 @@ class TestQueryApiEndToEnd(unittest.TestCase):
         )
 
     @patch("src.cache_store_node.cache_sql")
-    @patch("src.evaluator.evaluate_sql", return_value=(True, ""))
+    @patch("src.evaluation_node.evaluate_sql", return_value=(True, ""))
     @patch("src.nodes._generate_with_rate_limit_retry")
     @patch("src.knowledge_node.retrieve_knowledge")
     @patch("src.cache_node.get_cached_sql", return_value=None)
