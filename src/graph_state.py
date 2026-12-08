@@ -10,6 +10,7 @@ class AgentState(TypedDict):
     authorization_error: str
     execution_error: str
     query_result: list
+    query_columns: list
     retry_count: int
     expected_result: list
     evaluation_mode: bool
@@ -19,3 +20,6 @@ class AgentState(TypedDict):
     cache_key: str
     evaluation_replay: bool
     replay_sql: str
+    retrieval_relevant: bool
+    retrieval_score: float
+    retrieval_error: str

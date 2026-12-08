@@ -1,0 +1,14 @@
+{
+  "title": "Orka.ai G076 output alias regression",
+  "version": 1,
+  "database": "data/sample_warehouse.duckdb",
+  "note": "Single-case focused regression for the customer total-units output alias.",
+  "cases": [
+    {
+      "id": "G076",
+      "category": "complex_analytics",
+      "question": "Show each customer's total units purchased across all orders.",
+      "gold_sql": "SELECT c.customer_name, SUM(oi.quantity) AS total_units FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id GROUP BY c.customer_id, c.customer_name ORDER BY c.customer_name;"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ from src.validation_node import validate_sql_node
 from src.execution_node import execute_sql_node
 
 from src.router import route_after_execution
+from src.graph_routing import route_after_retrieval
 from src.correction_node import correction_node
 
 from src.evaluation_node import evaluate_sql_node
@@ -65,21 +66,16 @@ builder.add_edge(
 # =========================================================
 # Cache Lookup
 #
-# HIT  → Skip RAG + LLM
-# MISS → Normal RAG + LLM pipeline
+# Both cache hits and misses pass through the relevance gate.
+# Relevant cache hit  → Validate cached SQL
+# Relevant cache miss → Generate SQL
+# Irrelevant question → End without SQL generation
 # =========================================================
 
-builder.add_conditional_edges(
+# Always check domain relevance before using generated or cached SQL.
+builder.add_edge(
     "cache_lookup",
-    lambda state: (
-        "hit"
-        if state["cache_hit"]
-        else "miss"
-    ),
-    {
-        "hit": "validate_sql",
-        "miss": "retrieve_knowledge",
-    },
+    "retrieve_knowledge",
 )
 
 
@@ -87,9 +83,14 @@ builder.add_conditional_edges(
 # RAG → LLM
 # =========================================================
 
-builder.add_edge(
+builder.add_conditional_edges(
     "retrieve_knowledge",
-    "generate_sql",
+    route_after_retrieval,
+    {
+        "reject": END,
+        "cached": "validate_sql",
+        "generate": "generate_sql",
+    },
 )
 
 builder.add_edge(

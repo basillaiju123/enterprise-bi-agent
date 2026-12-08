@@ -59,6 +59,7 @@ LangGraph workflow
   |      +--> BM25 keyword retrieval
   |      +--> Reciprocal Rank Fusion (RRF)
   |      +--> Qdrant vector store
+  |      +--> Semantic relevance gate (reject unrelated questions)
   |
   +--> LLM SQL generation (Groq GPT-OSS-20B)
   |
@@ -97,6 +98,8 @@ Retrieves relevant schema details, business definitions, and SQL examples before
 The Docker build runs the RAG ingestion process so the image does not depend on locally generated Qdrant files.
 
 ### 3. Business Knowledge Grounding
+
+A configurable semantic relevance gate checks the maximum dense-retrieval similarity before either cached SQL or new SQL generation is used. The default cutoff is `0.302452`, calibrated against the current 11-query labeled robustness sample; it is a prototype heuristic, not a universal confidence score. Override it with the backend environment variable `RAG_MIN_SEMANTIC_SCORE` (a value from `0` to `1`). Irrelevant questions are returned without SQL generation. The relevance check also runs on semantic-cache hits.
 
 The knowledge base includes business definitions such as:
 
@@ -155,6 +158,20 @@ This is a local project benchmark, not a production SLA.
 The project evaluates generated SQL and final database results. Langfuse traces major workflow stages, including retrieval, SQL generation, validation, execution, evaluation, and self-correction.
 
 A 30-query deterministic replay benchmark reported 30/30 cases passed. This replay result is not a guarantee of general LLM accuracy; an earlier fresh-generation run achieved 28/30 fully passed cases (93.3%).
+
+## Benchmarking
+
+The project includes a **500-case deterministic benchmark plan** across seven areas: SQL correctness and DuckDB execution (150), SQL guardrails (100), RBAC (75), RAG retrieval (50), workflow/HITL (50), semantic caching (50), and FastAPI endpoint reliability (25). The recorded runs passed all 500 planned cases.
+
+The benchmark is intended to validate deterministic application behavior, not to claim 100% fresh LLM accuracy or production reliability. Some components are mocked: RAG tests mock Qdrant/BM25, workflow tests isolate node/routing behavior, and API tests mock LangGraph invocation. The SQL correctness set contains 150 statements derived from 30 base query patterns with five LIMIT variants each.
+
+See **[the benchmark report](benchmarks/REPORT.md)** for methodology, results, limitations, and reproduction commands.
+
+A separate **100-question live Groq evaluation** is provided through `benchmarks/run_groq_eval.py` and the fixed dataset `benchmarks/datasets/groq_eval_100.json`. It exercises the real LangGraph SQL-generation path and evaluates generated SQL against locally executed gold-query results. The latest completed full run achieved **99/100 (99%)**, with 0 errors; the one mismatch (G076) was an output-column alias mismatch, and a subsequent focused regression for G076 passed **1/1** after the prompt correction. A fresh full 100-question run is still pending, so 100/100 is not claimed.
+
+The live evaluation is separate from deterministic checks. Earlier SQL correctness suites reported **150/150** and **100/100** successful checks (250/250 combined). These results should not be conflated with the live LLM score or the broader deterministic 500-case suite. The live run also records token usage and latency; the latest 99/100 run used 330,231 tokens across 127 Groq generation calls, with a median latency of 20.122 seconds.
+
+**Reproducibility note:** the six pytest benchmark modules are committed under `tests/benchmark/`. The SQL correctness runner and its generated dataset/report were local artifacts and were not present on the `benchmark-500` branch when the report was prepared. Commit those files to make all 500 cases reproducible from a clean clone.
 
 ## API
 
@@ -281,6 +298,7 @@ pip install -r requirements.txt
 
 ```dotenv
 GROQ_API_KEY=your_groq_api_key
+RAG_MIN_SEMANTIC_SCORE=0.302452
 LANGFUSE_PUBLIC_KEY=your_langfuse_public_key
 LANGFUSE_SECRET_KEY=your_langfuse_secret_key
 LANGFUSE_HOST=https://cloud.langfuse.com
@@ -372,7 +390,7 @@ Run the backend test suite:
 python -m pytest -q tests
 ```
 
-The documented suite contains 14 tests covering SQL safety, multi-statement rejection, destructive SQL rejection, RBAC, FastAPI endpoints, invalid requests, zero-result queries, and the health endpoint.
+The original application test suite contains 14 tests covering SQL safety, RBAC, and FastAPI behavior. The additional deterministic benchmark modules are under `tests/benchmark/`; see [Benchmarking](benchmarks/REPORT.md) for category-level commands and the scope of each benchmark.
 
 GitHub Actions runs on pushes and pull requests. The documented workflow installs dependencies, runs tests, and builds the Docker image.
 

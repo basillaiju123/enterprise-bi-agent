@@ -24,6 +24,7 @@ def reciprocal_rank(rank: int) -> float:
 def retrieve_knowledge(
     question: str,
     top_k: int = 5,
+    schema_top_k: int = 8,
 ) -> list[dict]:
 
     # -----------------------------
@@ -102,6 +103,7 @@ def retrieve_knowledge(
 
         candidates.append(
             {
+                "document_id": document_id,
                 "score": rrf_score,
                 "semantic_score": semantic_scores.get(
                     document_id,
@@ -115,9 +117,30 @@ def retrieve_knowledge(
             }
         )
 
+    max_semantic_score = max(semantic_scores.values(), default=0.0)
+
+    # Preserve the query-level maximum for the graph's relevance gate.
+    for item in candidates:
+        item["query_max_semantic_score"] = max_semantic_score
+
     candidates.sort(
         key=lambda item: item["score"],
         reverse=True,
     )
 
-    return candidates[:top_k]
+    # Keep schema retrieval independent from business definitions and SQL
+    # examples. Otherwise, relevant table schemas can be crowded out of the
+    # shared top-k list by documents of other types.
+    schema_candidates = [
+        item for item in candidates
+        if item["type"] == "schema"
+    ]
+    supporting_candidates = [
+        item for item in candidates
+        if item["type"] != "schema"
+    ]
+
+    return (
+        schema_candidates[:max(0, schema_top_k)]
+        + supporting_candidates[:max(0, top_k)]
+    )
