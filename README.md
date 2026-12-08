@@ -167,7 +167,9 @@ The benchmark is intended to validate deterministic application behavior, not to
 
 See **[the benchmark report](benchmarks/REPORT.md)** for methodology, results, limitations, and reproduction commands.
 
-A separate 50-question **live Groq evaluation** harness is also provided at `benchmarks/run_groq_eval.py`, using `benchmarks/datasets/groq_eval_50.json`. It calls the real LangGraph generation path and records SQL execution accuracy, token usage, and latency. Run it only after preparing the local DuckDB database and Qdrant knowledge collection; see the report for commands. Its live score is pending execution and is separate from the deterministic 500-case suite.
+A separate **100-question live Groq evaluation** is provided through `benchmarks/run_groq_eval.py` and the fixed dataset `benchmarks/datasets/groq_eval_100.json`. It exercises the real LangGraph SQL-generation path and evaluates generated SQL against locally executed gold-query results. The latest completed full run achieved **99/100 (99%)**, with 0 errors; the one mismatch (G076) was an output-column alias mismatch, and a subsequent focused regression for G076 passed **1/1** after the prompt correction. A fresh full 100-question run is still pending, so 100/100 is not claimed.
+
+The live evaluation is separate from deterministic checks. Earlier SQL correctness suites reported **150/150** and **100/100** successful checks (250/250 combined). These results should not be conflated with the live LLM score or the broader deterministic 500-case suite. The live run also records token usage and latency; the latest 99/100 run used 330,231 tokens across 127 Groq generation calls, with a median latency of 20.122 seconds.
 
 **Reproducibility note:** the six pytest benchmark modules are committed under `tests/benchmark/`. The SQL correctness runner and its generated dataset/report were local artifacts and were not present on the `benchmark-500` branch when the report was prepared. Commit those files to make all 500 cases reproducible from a clean clone.
 
