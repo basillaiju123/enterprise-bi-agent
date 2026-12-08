@@ -119,7 +119,7 @@ def test_query_response_contains_contract_fields(monkeypatch):
     data = client.post("/query", json={"question": "Check response"}).json()
 
     expected = {
-        "question", "sql", "result", "error", "retries", "cache_hit",
+        "question", "status", "sql", "result", "error", "retries", "cache_hit",
         "thread_id", "approval_required", "approval_status",
     }
     assert set(data) == expected
