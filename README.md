@@ -167,9 +167,9 @@ The benchmark is intended to validate deterministic application behavior, not to
 
 See **[the benchmark report](benchmarks/REPORT.md)** for methodology, results, limitations, and reproduction commands.
 
-A separate **100-question live Groq evaluation** is provided through `benchmarks/run_groq_eval.py` and the fixed dataset `benchmarks/datasets/groq_eval_100.json`. It exercises the real LangGraph SQL-generation path and evaluates generated SQL against locally executed gold-query results. The latest completed full run achieved **99/100 (99%)**, with 0 errors; the one mismatch (G076) was an output-column alias mismatch, and a subsequent focused regression for G076 passed **1/1** after the prompt correction. A fresh full 100-question run is still pending, so 100/100 is not claimed.
+A separate **100-question live Groq evaluation** is provided through `benchmarks/run_groq_eval.py` and the fixed dataset `benchmarks/datasets/groq_eval_100.json`. It exercises the real LangGraph SQL-generation path and evaluates generated SQL against locally executed gold-query results. The latest completed full evaluation achieved **100/100 (100%)**. The run was resumed from its saved partial checkpoint after Groq quota errors; previously passed cases were skipped and API-error cases were retried. The benchmark supports `--resume-partial` for this recovery workflow.
 
-The live evaluation is separate from deterministic checks. Earlier SQL correctness suites reported **150/150** and **100/100** successful checks (250/250 combined). These results should not be conflated with the live LLM score or the broader deterministic 500-case suite. The live run also records token usage and latency; the latest 99/100 run used 330,231 tokens across 127 Groq generation calls, with a median latency of 20.122 seconds.
+The live evaluation is separate from deterministic checks. Earlier SQL correctness suites reported **150/150** and **100/100** successful checks (250/250 combined). These results should not be conflated with the live LLM score or the broader deterministic 500-case suite. The live benchmark records token usage, generation calls, and latency in its JSON report; those metrics should be taken from the specific run report rather than inferred from the pass rate.
 
 **Reproducibility note:** the six pytest benchmark modules are committed under `tests/benchmark/`. The SQL correctness runner and its generated dataset/report were local artifacts and were not present on the `benchmark-500` branch when the report was prepared. Commit those files to make all 500 cases reproducible from a clean clone.
 
@@ -390,9 +390,9 @@ Run the backend test suite:
 python -m pytest -q tests
 ```
 
-The original application test suite contains 14 tests covering SQL safety, RBAC, and FastAPI behavior. The additional deterministic benchmark modules are under `tests/benchmark/`; see [Benchmarking](benchmarks/REPORT.md) for category-level commands and the scope of each benchmark.
+The latest recorded local full-suite run completed with **398 passed and 3 subtests passed** (21.51 seconds). Run the suite with the command above. The additional deterministic benchmark modules are under `tests/benchmark/`; see [Benchmarking](benchmarks/REPORT.md) for category-level commands and the scope of each benchmark.
 
-GitHub Actions runs on pushes and pull requests. The documented workflow installs dependencies, runs tests, and builds the Docker image.
+GitHub Actions runs on pushes and pull requests. The workflow installs dependencies, runs tests, and builds the Docker image.
 
 ## Security Notes and Limitations
 
