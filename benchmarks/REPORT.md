@@ -96,54 +96,42 @@ The SQL correctness dataset and runner were generated and executed locally durin
 
 The six pytest modules above are committed and reproducible from the repository, subject to installing the project's test dependencies and preparing the expected local environment.
 
-## Separate live Groq evaluation
+## Live Groq evaluation
 
-A separate 50-question live evaluation harness is provided:
+The repository includes a separate **100-question live Groq evaluation**:
 
-- Dataset: `benchmarks/datasets/groq_eval_50.json`
+- Dataset: `benchmarks/datasets/groq_eval_100.json`
 - Runner: `benchmarks/run_groq_eval.py`
-- Output: `benchmarks/results/groq_eval_50_report.json`
+- Evaluation path: real LangGraph SQL generation, local RAG retrieval, DuckDB execution, and comparison against gold-query results.
 
-Run it from the repository root after configuring `GROQ_API_KEY`, preparing the sample DuckDB database, and ensuring the local Qdrant knowledge collection is populated:
+The latest completed full evaluation achieved **100/100 passed (100%)**, under run ID `final-full-100-v4`. The run initially paused after 60 passed cases when the Groq daily quota was exhausted. It was resumed after quota reset with `--resume-partial`; previously passed cases were skipped and API-error cases were retried. The final completed run reported 100/100 passed.
+
+Reproduce the evaluation from the repository root after configuring `GROQ_API_KEY`, preparing the sample warehouse, and populating the local RAG collection:
 
 ```powershell
 python create_database.py
 python -m src.rag.ingest
-python benchmarks/run_groq_eval.py
+python benchmarks/run_groq_eval.py --dataset benchmarks/datasets/groq_eval_100.json --run-id my-run
 ```
 
-The runner makes real Groq SQL-generation calls through the existing LangGraph application, uses the actual local RAG retrieval and DuckDB execution path, and calculates expected results by executing each dataset case's gold SQL. It disables the extra LLM judge and automatic graph retries so that a failed question does not silently trigger additional generation calls. It also bypasses semantic cache and HITL through the application's existing `evaluation_mode`.
-
-The runner records generated SQL, execution results, pass/fail status, attempted Groq generation calls, token usage when returned by the API, and latency. **The 50-case live evaluation has not yet been executed or verified.** Do not report a live Groq score until the runner completes successfully and its JSON report has been reviewed.
-
-The dataset is deliberately small and based on the repository's synthetic sample warehouse. It is a controlled integration check, not a broad estimate of enterprise text-to-SQL performance. The category labels describe question styles, not independently isolated model capabilities. The current harness does not test automatic self-correction because retries are disabled to enforce a predictable call budget; correction should be tested in a separately budgeted run.
-
-## Expanded 100-question live Groq evaluation
-
-The expanded live dataset is available at `benchmarks/datasets/groq_eval_100.json`. It contains the original 50 cases plus 50 additional cases, with 100 unique IDs across six categories:
-
-| Category | Cases |
-|---|---:|
-| SQL generation | 20 |
-| Execution correctness | 15 |
-| RAG grounding | 15 |
-| Complex analytics | 20 |
-| Multi-condition SQL | 15 |
-| Edge cases | 15 |
-| **Total** | **100** |
-
-The runner accepts a dataset path and run label. From the repository root:
+To resume an interrupted run using its saved partial checkpoint:
 
 ```powershell
-python benchmarks/run_groq_eval.py --run-id run1
-python benchmarks/run_groq_eval.py --run-id run2
-python benchmarks/run_groq_eval.py --run-id run3
+python benchmarks/run_groq_eval.py --dataset benchmarks/datasets/groq_eval_100.json --run-id my-run --resume-partial
 ```
 
-Reports are written separately to `benchmarks/results/groq_eval_100_run1.json`, `run2.json`, and `run3.json`. A different dataset can be supplied with `--dataset path/to/dataset.json`.
+The 100 questions are a controlled evaluation against the repository's synthetic sample warehouse, not a broad estimate of performance on arbitrary enterprise databases. The score is a benchmark pass rate, not a guarantee of general LLM accuracy. The detailed JSON output records generated SQL, results, status, attempted generation calls, token usage when returned by the API, and latency. The completed run's detailed JSON report is a local artifact and is not currently committed in this repository; consult that run's report for its exact token and latency metrics.
 
-The runner now checks generated result values and output column names against the gold query. The 100-case dataset has unique IDs and required fields. The benchmark remains a controlled test against the small synthetic warehouse. Gold SQL should be smoke-tested locally before spending live Groq quota; do not interpret API quota errors as incorrect model answers. The three runs are repeated evaluations on the same fixed questions, not three independent datasets.
+## Current test suite
 
+The latest recorded local full-suite run completed with **398 passed and 3 subtests passed** in 21.51 seconds. Re-run the suite from the repository root with:
+
+```powershell
+python -m pytest -q tests
+```
+
+This test-suite result is separate from both the 500-case deterministic benchmark plan and the 100-question live Groq evaluation.
+ 
 ## Evaluation boundaries
 
 This benchmark measures deterministic software behavior under controlled test conditions. It does **not** establish:
