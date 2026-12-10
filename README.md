@@ -171,7 +171,7 @@ A separate **100-question live Groq evaluation** is provided through `benchmarks
 
 The live evaluation is separate from deterministic checks. Earlier SQL correctness suites reported **150/150** and **100/100** successful checks (250/250 combined). These results should not be conflated with the live LLM score or the broader deterministic 500-case suite. The live benchmark records token usage, generation calls, and latency in its JSON report; those metrics should be taken from the specific run report rather than inferred from the pass rate.
 
-**Reproducibility note:** the six pytest benchmark modules are committed under `tests/benchmark/`. The SQL correctness runner and its generated dataset/report were local artifacts and were not present on the `benchmark-500` branch when the report was prepared. Commit those files to make all 500 cases reproducible from a clean clone.
+**Reproducibility note:** the six pytest benchmark modules are committed under `tests/benchmark/`. The 150-case SQL correctness benchmark has a local runner, fixed dataset, generator, and result report: `benchmarks/run_sql_correctness.py`, `benchmarks/datasets/sql_correctness_150.json`, `benchmarks/generate_sql_dataset.py`, and `benchmarks/results/sql_correctness_150_report.json`. These four files were not found on GitHub `main` when this README was updated. See [the benchmark report](benchmarks/REPORT.md) for the exact safe staging commands and reproduction steps. Do not commit the entire results directory; it contains experimental LLM runs and checkpoints.
 
 ## API
 
