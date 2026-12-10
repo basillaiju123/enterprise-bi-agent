@@ -83,18 +83,39 @@ Run the six pytest modules together:
 python -m pytest tests/benchmark -v
 ```
 
-### SQL correctness artifact availability
+### SQL correctness artifact availability and reproduction
 
-The SQL correctness dataset and runner were generated and executed locally during this benchmark work:
+The local SQL correctness artifacts have now been inspected:
 
-- `benchmarks/generate_sql_dataset.py`
-- `benchmarks/run_sql_correctness.py`
-- `benchmarks/datasets/sql_correctness_150.json`
-- `benchmarks/results/sql_correctness_report.json`
+- Dataset: `benchmarks/datasets/sql_correctness_150.json` (150 cases).
+- Runner: `benchmarks/run_sql_correctness.py`.
+- Result: `benchmarks/results/sql_correctness_150_report.json`.
+- Generator: `benchmarks/generate_sql_dataset.py`.
 
-**These four SQL correctness artifacts were not found on the `benchmark-500` GitHub branch when this report was prepared.** Therefore, the 150-case SQL correctness result is recorded here, but a clean clone cannot currently reproduce that category from the repository alone. Commit those local files (after checking that the dataset/report contain no sensitive data) to make the entire 500-case benchmark reproducible from GitHub.
+The supplied report records **150/150 passed (100.0%)**, with zero failed or errored cases. The runner compares result column names, row counts, and result rows against expected values using the local DuckDB warehouse. The dataset describes deterministic expected results captured from DuckDB using `ORDER BY ALL`. The 150 cases are 30 underlying query patterns with five LIMIT variants each, so they are not 150 independent business-question patterns.
 
-The six pytest modules above are committed and reproducible from the repository, subject to installing the project's test dependencies and preparing the expected local environment.
+These files are present in the developer's local working tree but were not found on GitHub `main` when this report was updated. To publish the reproducibility artifacts, stage only these files from the repository root:
+
+```powershell
+git add benchmarks/generate_sql_dataset.py benchmarks/run_sql_correctness.py benchmarks/datasets/sql_correctness_150.json benchmarks/results/sql_correctness_150_report.json
+git diff --cached --stat
+git diff --cached --check
+git commit -m "test: add reproducible 150-case SQL benchmark"
+git push origin main
+```
+
+Review the staged diff before committing. Do not stage the entire `benchmarks/results/` directory: it contains experimental Groq runs, partial checkpoints, and diagnostic outputs that are not required to reproduce this SQL correctness result.
+
+After the files are pushed, reproduce the benchmark from the repository root after installing dependencies and creating the sample warehouse:
+
+```powershell
+python create_database.py
+python benchmarks/run_sql_correctness.py
+```
+
+The runner writes its report to `benchmarks/results/sql_correctness_150_report.json`. The generator is included for transparency; the checked-in JSON dataset is the fixed input used by the runner.
+
+The six pytest modules above are separately committed under `tests/benchmark/` and exercise the other deterministic benchmark categories, subject to installing the project's test dependencies and preparing the expected local environment.
 
 ## Live Groq evaluation
 
