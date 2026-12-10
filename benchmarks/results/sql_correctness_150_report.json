@@ -1,0 +1,609 @@
+{
+  "benchmark": "Orka.ai SQL Correctness",
+  "total": 150,
+  "passed": 150,
+  "failed_or_errored": 0,
+  "pass_rate_percent": 100.0,
+  "results": [
+    {
+      "id": "SQL-001",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-002",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-003",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-004",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-005",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-006",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-007",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-008",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-009",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-010",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-011",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-012",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-013",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-014",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-015",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-016",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-017",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-018",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-019",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-020",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-021",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-022",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-023",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-024",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-025",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-026",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-027",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-028",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-029",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-030",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-031",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-032",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-033",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-034",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-035",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-036",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-037",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-038",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-039",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-040",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-041",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-042",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-043",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-044",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-045",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-046",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-047",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-048",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-049",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-050",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-051",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-052",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-053",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-054",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-055",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-056",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-057",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-058",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-059",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-060",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-061",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-062",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-063",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-064",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-065",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-066",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-067",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-068",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-069",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-070",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-071",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-072",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-073",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-074",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-075",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-076",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-077",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-078",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-079",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-080",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-081",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-082",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-083",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-084",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-085",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-086",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-087",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-088",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-089",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-090",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-091",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-092",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-093",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-094",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-095",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-096",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-097",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-098",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-099",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-100",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-101",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-102",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-103",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-104",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-105",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-106",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-107",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-108",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-109",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-110",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-111",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-112",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-113",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-114",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-115",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-116",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-117",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-118",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-119",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-120",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-121",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-122",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-123",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-124",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-125",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-126",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-127",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-128",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-129",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-130",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-131",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-132",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-133",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-134",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-135",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-136",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-137",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-138",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-139",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-140",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-141",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-142",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-143",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-144",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-145",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-146",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-147",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-148",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-149",
+      "status": "PASS"
+    },
+    {
+      "id": "SQL-150",
+      "status": "PASS"
+    }
+  ]
+}

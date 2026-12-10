@@ -1,0 +1,3765 @@
+{
+  "benchmark": "Orka.ai SQL Correctness",
+  "version": "1.1",
+  "case_count": 150,
+  "database": "data/sample_warehouse.duckdb",
+  "generation_method": "Expected results captured from local DuckDB using deterministic ORDER BY ALL.",
+  "cases": [
+    {
+      "id": "SQL-001",
+      "category": "sql_correctness",
+      "question": "List all customers (maximum 1 rows).",
+      "sql": "SELECT customer_id, customer_name, country, signup_date FROM customers ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "customer_id",
+        "customer_name",
+        "country",
+        "signup_date"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice",
+          "USA",
+          "2025-01-10"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-002",
+      "category": "sql_correctness",
+      "question": "List all customers (maximum 2 rows).",
+      "sql": "SELECT customer_id, customer_name, country, signup_date FROM customers ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "customer_id",
+        "customer_name",
+        "country",
+        "signup_date"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice",
+          "USA",
+          "2025-01-10"
+        ],
+        [
+          2,
+          "Bob",
+          "India",
+          "2025-02-15"
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-003",
+      "category": "sql_correctness",
+      "question": "List all customers (maximum 3 rows).",
+      "sql": "SELECT customer_id, customer_name, country, signup_date FROM customers ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "customer_id",
+        "customer_name",
+        "country",
+        "signup_date"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice",
+          "USA",
+          "2025-01-10"
+        ],
+        [
+          2,
+          "Bob",
+          "India",
+          "2025-02-15"
+        ],
+        [
+          3,
+          "Charlie",
+          "UK",
+          "2025-03-20"
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-004",
+      "category": "sql_correctness",
+      "question": "List all customers (maximum 4 rows).",
+      "sql": "SELECT customer_id, customer_name, country, signup_date FROM customers ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "customer_id",
+        "customer_name",
+        "country",
+        "signup_date"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice",
+          "USA",
+          "2025-01-10"
+        ],
+        [
+          2,
+          "Bob",
+          "India",
+          "2025-02-15"
+        ],
+        [
+          3,
+          "Charlie",
+          "UK",
+          "2025-03-20"
+        ],
+        [
+          4,
+          "David",
+          "Germany",
+          "2025-04-05"
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-005",
+      "category": "sql_correctness",
+      "question": "List all customers (maximum 5 rows).",
+      "sql": "SELECT customer_id, customer_name, country, signup_date FROM customers ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "customer_id",
+        "customer_name",
+        "country",
+        "signup_date"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice",
+          "USA",
+          "2025-01-10"
+        ],
+        [
+          2,
+          "Bob",
+          "India",
+          "2025-02-15"
+        ],
+        [
+          3,
+          "Charlie",
+          "UK",
+          "2025-03-20"
+        ],
+        [
+          4,
+          "David",
+          "Germany",
+          "2025-04-05"
+        ],
+        [
+          5,
+          "Eva",
+          "India",
+          "2025-05-12"
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-006",
+      "category": "sql_correctness",
+      "question": "List all products (maximum 1 rows).",
+      "sql": "SELECT product_id, product_name, category, price FROM products ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "category",
+        "price"
+      ],
+      "expected_result": [
+        [
+          101,
+          "Laptop",
+          "Electronics",
+          900.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-007",
+      "category": "sql_correctness",
+      "question": "List all products (maximum 2 rows).",
+      "sql": "SELECT product_id, product_name, category, price FROM products ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "category",
+        "price"
+      ],
+      "expected_result": [
+        [
+          101,
+          "Laptop",
+          "Electronics",
+          900.0
+        ],
+        [
+          102,
+          "Mouse",
+          "Accessories",
+          25.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-008",
+      "category": "sql_correctness",
+      "question": "List all products (maximum 3 rows).",
+      "sql": "SELECT product_id, product_name, category, price FROM products ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "category",
+        "price"
+      ],
+      "expected_result": [
+        [
+          101,
+          "Laptop",
+          "Electronics",
+          900.0
+        ],
+        [
+          102,
+          "Mouse",
+          "Accessories",
+          25.0
+        ],
+        [
+          103,
+          "Keyboard",
+          "Accessories",
+          50.0
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-009",
+      "category": "sql_correctness",
+      "question": "List all products (maximum 4 rows).",
+      "sql": "SELECT product_id, product_name, category, price FROM products ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "category",
+        "price"
+      ],
+      "expected_result": [
+        [
+          101,
+          "Laptop",
+          "Electronics",
+          900.0
+        ],
+        [
+          102,
+          "Mouse",
+          "Accessories",
+          25.0
+        ],
+        [
+          103,
+          "Keyboard",
+          "Accessories",
+          50.0
+        ],
+        [
+          104,
+          "Monitor",
+          "Electronics",
+          300.0
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-010",
+      "category": "sql_correctness",
+      "question": "List all products (maximum 5 rows).",
+      "sql": "SELECT product_id, product_name, category, price FROM products ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "category",
+        "price"
+      ],
+      "expected_result": [
+        [
+          101,
+          "Laptop",
+          "Electronics",
+          900.0
+        ],
+        [
+          102,
+          "Mouse",
+          "Accessories",
+          25.0
+        ],
+        [
+          103,
+          "Keyboard",
+          "Accessories",
+          50.0
+        ],
+        [
+          104,
+          "Monitor",
+          "Electronics",
+          300.0
+        ],
+        [
+          105,
+          "Headphones",
+          "Audio",
+          80.0
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-011",
+      "category": "sql_correctness",
+      "question": "List all orders (maximum 1 rows).",
+      "sql": "SELECT order_id, customer_id, order_date, status FROM orders ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date",
+        "status"
+      ],
+      "expected_result": [
+        [
+          1001,
+          1,
+          "2025-06-01",
+          "Completed"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-012",
+      "category": "sql_correctness",
+      "question": "List all orders (maximum 2 rows).",
+      "sql": "SELECT order_id, customer_id, order_date, status FROM orders ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date",
+        "status"
+      ],
+      "expected_result": [
+        [
+          1001,
+          1,
+          "2025-06-01",
+          "Completed"
+        ],
+        [
+          1002,
+          2,
+          "2025-06-03",
+          "Completed"
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-013",
+      "category": "sql_correctness",
+      "question": "List all orders (maximum 3 rows).",
+      "sql": "SELECT order_id, customer_id, order_date, status FROM orders ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date",
+        "status"
+      ],
+      "expected_result": [
+        [
+          1001,
+          1,
+          "2025-06-01",
+          "Completed"
+        ],
+        [
+          1002,
+          2,
+          "2025-06-03",
+          "Completed"
+        ],
+        [
+          1003,
+          3,
+          "2025-06-05",
+          "Cancelled"
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-014",
+      "category": "sql_correctness",
+      "question": "List all orders (maximum 4 rows).",
+      "sql": "SELECT order_id, customer_id, order_date, status FROM orders ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date",
+        "status"
+      ],
+      "expected_result": [
+        [
+          1001,
+          1,
+          "2025-06-01",
+          "Completed"
+        ],
+        [
+          1002,
+          2,
+          "2025-06-03",
+          "Completed"
+        ],
+        [
+          1003,
+          3,
+          "2025-06-05",
+          "Cancelled"
+        ],
+        [
+          1004,
+          2,
+          "2025-06-10",
+          "Completed"
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-015",
+      "category": "sql_correctness",
+      "question": "List all orders (maximum 5 rows).",
+      "sql": "SELECT order_id, customer_id, order_date, status FROM orders ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date",
+        "status"
+      ],
+      "expected_result": [
+        [
+          1001,
+          1,
+          "2025-06-01",
+          "Completed"
+        ],
+        [
+          1002,
+          2,
+          "2025-06-03",
+          "Completed"
+        ],
+        [
+          1003,
+          3,
+          "2025-06-05",
+          "Cancelled"
+        ],
+        [
+          1004,
+          2,
+          "2025-06-10",
+          "Completed"
+        ],
+        [
+          1005,
+          4,
+          "2025-06-12",
+          "Completed"
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-016",
+      "category": "sql_correctness",
+      "question": "List all order items (maximum 1 rows).",
+      "sql": "SELECT order_id, product_id, quantity FROM order_items ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "order_id",
+        "product_id",
+        "quantity"
+      ],
+      "expected_result": [
+        [
+          1001,
+          101,
+          1
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-017",
+      "category": "sql_correctness",
+      "question": "List all order items (maximum 2 rows).",
+      "sql": "SELECT order_id, product_id, quantity FROM order_items ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "order_id",
+        "product_id",
+        "quantity"
+      ],
+      "expected_result": [
+        [
+          1001,
+          101,
+          1
+        ],
+        [
+          1001,
+          102,
+          2
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-018",
+      "category": "sql_correctness",
+      "question": "List all order items (maximum 3 rows).",
+      "sql": "SELECT order_id, product_id, quantity FROM order_items ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "order_id",
+        "product_id",
+        "quantity"
+      ],
+      "expected_result": [
+        [
+          1001,
+          101,
+          1
+        ],
+        [
+          1001,
+          102,
+          2
+        ],
+        [
+          1002,
+          103,
+          1
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-019",
+      "category": "sql_correctness",
+      "question": "List all order items (maximum 4 rows).",
+      "sql": "SELECT order_id, product_id, quantity FROM order_items ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "order_id",
+        "product_id",
+        "quantity"
+      ],
+      "expected_result": [
+        [
+          1001,
+          101,
+          1
+        ],
+        [
+          1001,
+          102,
+          2
+        ],
+        [
+          1002,
+          103,
+          1
+        ],
+        [
+          1002,
+          104,
+          1
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-020",
+      "category": "sql_correctness",
+      "question": "List all order items (maximum 5 rows).",
+      "sql": "SELECT order_id, product_id, quantity FROM order_items ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "order_id",
+        "product_id",
+        "quantity"
+      ],
+      "expected_result": [
+        [
+          1001,
+          101,
+          1
+        ],
+        [
+          1001,
+          102,
+          2
+        ],
+        [
+          1002,
+          103,
+          1
+        ],
+        [
+          1002,
+          104,
+          1
+        ],
+        [
+          1003,
+          105,
+          1
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-021",
+      "category": "sql_correctness",
+      "question": "Find customers in India (maximum 1 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'India' ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          2,
+          "Bob"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-022",
+      "category": "sql_correctness",
+      "question": "Find customers in India (maximum 2 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'India' ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          2,
+          "Bob"
+        ],
+        [
+          5,
+          "Eva"
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-023",
+      "category": "sql_correctness",
+      "question": "Find customers in India (maximum 3 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'India' ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          2,
+          "Bob"
+        ],
+        [
+          5,
+          "Eva"
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-024",
+      "category": "sql_correctness",
+      "question": "Find customers in India (maximum 4 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'India' ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          2,
+          "Bob"
+        ],
+        [
+          5,
+          "Eva"
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-025",
+      "category": "sql_correctness",
+      "question": "Find customers in India (maximum 5 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'India' ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          2,
+          "Bob"
+        ],
+        [
+          5,
+          "Eva"
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-026",
+      "category": "sql_correctness",
+      "question": "Find customers in the USA (maximum 1 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'USA' ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-027",
+      "category": "sql_correctness",
+      "question": "Find customers in the USA (maximum 2 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'USA' ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-028",
+      "category": "sql_correctness",
+      "question": "Find customers in the USA (maximum 3 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'USA' ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-029",
+      "category": "sql_correctness",
+      "question": "Find customers in the USA (maximum 4 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'USA' ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-030",
+      "category": "sql_correctness",
+      "question": "Find customers in the USA (maximum 5 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'USA' ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-031",
+      "category": "sql_correctness",
+      "question": "Find customers in the UK (maximum 1 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'UK' ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          3,
+          "Charlie"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-032",
+      "category": "sql_correctness",
+      "question": "Find customers in the UK (maximum 2 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'UK' ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          3,
+          "Charlie"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-033",
+      "category": "sql_correctness",
+      "question": "Find customers in the UK (maximum 3 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'UK' ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          3,
+          "Charlie"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-034",
+      "category": "sql_correctness",
+      "question": "Find customers in the UK (maximum 4 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'UK' ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          3,
+          "Charlie"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-035",
+      "category": "sql_correctness",
+      "question": "Find customers in the UK (maximum 5 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'UK' ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          3,
+          "Charlie"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-036",
+      "category": "sql_correctness",
+      "question": "Find customers in Germany (maximum 1 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'Germany' ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          4,
+          "David"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-037",
+      "category": "sql_correctness",
+      "question": "Find customers in Germany (maximum 2 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'Germany' ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          4,
+          "David"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-038",
+      "category": "sql_correctness",
+      "question": "Find customers in Germany (maximum 3 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'Germany' ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          4,
+          "David"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-039",
+      "category": "sql_correctness",
+      "question": "Find customers in Germany (maximum 4 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'Germany' ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          4,
+          "David"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-040",
+      "category": "sql_correctness",
+      "question": "Find customers in Germany (maximum 5 rows).",
+      "sql": "SELECT customer_id, customer_name FROM customers WHERE country = 'Germany' ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          4,
+          "David"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-041",
+      "category": "sql_correctness",
+      "question": "Find products in Electronics (maximum 1 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Electronics' ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          101,
+          "Laptop",
+          900.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-042",
+      "category": "sql_correctness",
+      "question": "Find products in Electronics (maximum 2 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Electronics' ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          101,
+          "Laptop",
+          900.0
+        ],
+        [
+          104,
+          "Monitor",
+          300.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-043",
+      "category": "sql_correctness",
+      "question": "Find products in Electronics (maximum 3 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Electronics' ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          101,
+          "Laptop",
+          900.0
+        ],
+        [
+          104,
+          "Monitor",
+          300.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-044",
+      "category": "sql_correctness",
+      "question": "Find products in Electronics (maximum 4 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Electronics' ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          101,
+          "Laptop",
+          900.0
+        ],
+        [
+          104,
+          "Monitor",
+          300.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-045",
+      "category": "sql_correctness",
+      "question": "Find products in Electronics (maximum 5 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Electronics' ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          101,
+          "Laptop",
+          900.0
+        ],
+        [
+          104,
+          "Monitor",
+          300.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-046",
+      "category": "sql_correctness",
+      "question": "Find products in Accessories (maximum 1 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Accessories' ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          102,
+          "Mouse",
+          25.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-047",
+      "category": "sql_correctness",
+      "question": "Find products in Accessories (maximum 2 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Accessories' ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          102,
+          "Mouse",
+          25.0
+        ],
+        [
+          103,
+          "Keyboard",
+          50.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-048",
+      "category": "sql_correctness",
+      "question": "Find products in Accessories (maximum 3 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Accessories' ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          102,
+          "Mouse",
+          25.0
+        ],
+        [
+          103,
+          "Keyboard",
+          50.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-049",
+      "category": "sql_correctness",
+      "question": "Find products in Accessories (maximum 4 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Accessories' ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          102,
+          "Mouse",
+          25.0
+        ],
+        [
+          103,
+          "Keyboard",
+          50.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-050",
+      "category": "sql_correctness",
+      "question": "Find products in Accessories (maximum 5 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Accessories' ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          102,
+          "Mouse",
+          25.0
+        ],
+        [
+          103,
+          "Keyboard",
+          50.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-051",
+      "category": "sql_correctness",
+      "question": "Find products in Audio (maximum 1 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Audio' ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          105,
+          "Headphones",
+          80.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-052",
+      "category": "sql_correctness",
+      "question": "Find products in Audio (maximum 2 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Audio' ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          105,
+          "Headphones",
+          80.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-053",
+      "category": "sql_correctness",
+      "question": "Find products in Audio (maximum 3 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Audio' ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          105,
+          "Headphones",
+          80.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-054",
+      "category": "sql_correctness",
+      "question": "Find products in Audio (maximum 4 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Audio' ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          105,
+          "Headphones",
+          80.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-055",
+      "category": "sql_correctness",
+      "question": "Find products in Audio (maximum 5 rows).",
+      "sql": "SELECT product_id, product_name, price FROM products WHERE category = 'Audio' ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "product_id",
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          105,
+          "Headphones",
+          80.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-056",
+      "category": "sql_correctness",
+      "question": "Find products priced above 100 (maximum 1 rows).",
+      "sql": "SELECT product_name, price FROM products WHERE price > 100 ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          "Laptop",
+          900.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-057",
+      "category": "sql_correctness",
+      "question": "Find products priced above 100 (maximum 2 rows).",
+      "sql": "SELECT product_name, price FROM products WHERE price > 100 ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          "Laptop",
+          900.0
+        ],
+        [
+          "Monitor",
+          300.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-058",
+      "category": "sql_correctness",
+      "question": "Find products priced above 100 (maximum 3 rows).",
+      "sql": "SELECT product_name, price FROM products WHERE price > 100 ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          "Laptop",
+          900.0
+        ],
+        [
+          "Monitor",
+          300.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-059",
+      "category": "sql_correctness",
+      "question": "Find products priced above 100 (maximum 4 rows).",
+      "sql": "SELECT product_name, price FROM products WHERE price > 100 ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          "Laptop",
+          900.0
+        ],
+        [
+          "Monitor",
+          300.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-060",
+      "category": "sql_correctness",
+      "question": "Find products priced above 100 (maximum 5 rows).",
+      "sql": "SELECT product_name, price FROM products WHERE price > 100 ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          "Laptop",
+          900.0
+        ],
+        [
+          "Monitor",
+          300.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-061",
+      "category": "sql_correctness",
+      "question": "Find products priced at or below 50 (maximum 1 rows).",
+      "sql": "SELECT product_name, price FROM products WHERE price <= 50 ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          "Keyboard",
+          50.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-062",
+      "category": "sql_correctness",
+      "question": "Find products priced at or below 50 (maximum 2 rows).",
+      "sql": "SELECT product_name, price FROM products WHERE price <= 50 ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          "Keyboard",
+          50.0
+        ],
+        [
+          "Mouse",
+          25.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-063",
+      "category": "sql_correctness",
+      "question": "Find products priced at or below 50 (maximum 3 rows).",
+      "sql": "SELECT product_name, price FROM products WHERE price <= 50 ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          "Keyboard",
+          50.0
+        ],
+        [
+          "Mouse",
+          25.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-064",
+      "category": "sql_correctness",
+      "question": "Find products priced at or below 50 (maximum 4 rows).",
+      "sql": "SELECT product_name, price FROM products WHERE price <= 50 ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          "Keyboard",
+          50.0
+        ],
+        [
+          "Mouse",
+          25.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-065",
+      "category": "sql_correctness",
+      "question": "Find products priced at or below 50 (maximum 5 rows).",
+      "sql": "SELECT product_name, price FROM products WHERE price <= 50 ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "product_name",
+        "price"
+      ],
+      "expected_result": [
+        [
+          "Keyboard",
+          50.0
+        ],
+        [
+          "Mouse",
+          25.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-066",
+      "category": "sql_correctness",
+      "question": "Find completed orders (maximum 1 rows).",
+      "sql": "SELECT order_id, customer_id, order_date FROM orders WHERE status = 'Completed' ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date"
+      ],
+      "expected_result": [
+        [
+          1001,
+          1,
+          "2025-06-01"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-067",
+      "category": "sql_correctness",
+      "question": "Find completed orders (maximum 2 rows).",
+      "sql": "SELECT order_id, customer_id, order_date FROM orders WHERE status = 'Completed' ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date"
+      ],
+      "expected_result": [
+        [
+          1001,
+          1,
+          "2025-06-01"
+        ],
+        [
+          1002,
+          2,
+          "2025-06-03"
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-068",
+      "category": "sql_correctness",
+      "question": "Find completed orders (maximum 3 rows).",
+      "sql": "SELECT order_id, customer_id, order_date FROM orders WHERE status = 'Completed' ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date"
+      ],
+      "expected_result": [
+        [
+          1001,
+          1,
+          "2025-06-01"
+        ],
+        [
+          1002,
+          2,
+          "2025-06-03"
+        ],
+        [
+          1004,
+          2,
+          "2025-06-10"
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-069",
+      "category": "sql_correctness",
+      "question": "Find completed orders (maximum 4 rows).",
+      "sql": "SELECT order_id, customer_id, order_date FROM orders WHERE status = 'Completed' ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date"
+      ],
+      "expected_result": [
+        [
+          1001,
+          1,
+          "2025-06-01"
+        ],
+        [
+          1002,
+          2,
+          "2025-06-03"
+        ],
+        [
+          1004,
+          2,
+          "2025-06-10"
+        ],
+        [
+          1005,
+          4,
+          "2025-06-12"
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-070",
+      "category": "sql_correctness",
+      "question": "Find completed orders (maximum 5 rows).",
+      "sql": "SELECT order_id, customer_id, order_date FROM orders WHERE status = 'Completed' ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date"
+      ],
+      "expected_result": [
+        [
+          1001,
+          1,
+          "2025-06-01"
+        ],
+        [
+          1002,
+          2,
+          "2025-06-03"
+        ],
+        [
+          1004,
+          2,
+          "2025-06-10"
+        ],
+        [
+          1005,
+          4,
+          "2025-06-12"
+        ],
+        [
+          1006,
+          5,
+          "2025-06-15"
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-071",
+      "category": "sql_correctness",
+      "question": "Find cancelled orders (maximum 1 rows).",
+      "sql": "SELECT order_id, customer_id, order_date FROM orders WHERE status = 'Cancelled' ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date"
+      ],
+      "expected_result": [
+        [
+          1003,
+          3,
+          "2025-06-05"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-072",
+      "category": "sql_correctness",
+      "question": "Find cancelled orders (maximum 2 rows).",
+      "sql": "SELECT order_id, customer_id, order_date FROM orders WHERE status = 'Cancelled' ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date"
+      ],
+      "expected_result": [
+        [
+          1003,
+          3,
+          "2025-06-05"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-073",
+      "category": "sql_correctness",
+      "question": "Find cancelled orders (maximum 3 rows).",
+      "sql": "SELECT order_id, customer_id, order_date FROM orders WHERE status = 'Cancelled' ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date"
+      ],
+      "expected_result": [
+        [
+          1003,
+          3,
+          "2025-06-05"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-074",
+      "category": "sql_correctness",
+      "question": "Find cancelled orders (maximum 4 rows).",
+      "sql": "SELECT order_id, customer_id, order_date FROM orders WHERE status = 'Cancelled' ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date"
+      ],
+      "expected_result": [
+        [
+          1003,
+          3,
+          "2025-06-05"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-075",
+      "category": "sql_correctness",
+      "question": "Find cancelled orders (maximum 5 rows).",
+      "sql": "SELECT order_id, customer_id, order_date FROM orders WHERE status = 'Cancelled' ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "order_id",
+        "customer_id",
+        "order_date"
+      ],
+      "expected_result": [
+        [
+          1003,
+          3,
+          "2025-06-05"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-076",
+      "category": "sql_correctness",
+      "question": "Count customers by country (maximum 1 rows).",
+      "sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "country",
+        "customer_count"
+      ],
+      "expected_result": [
+        [
+          "Germany",
+          1
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-077",
+      "category": "sql_correctness",
+      "question": "Count customers by country (maximum 2 rows).",
+      "sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "country",
+        "customer_count"
+      ],
+      "expected_result": [
+        [
+          "Germany",
+          1
+        ],
+        [
+          "India",
+          2
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-078",
+      "category": "sql_correctness",
+      "question": "Count customers by country (maximum 3 rows).",
+      "sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "country",
+        "customer_count"
+      ],
+      "expected_result": [
+        [
+          "Germany",
+          1
+        ],
+        [
+          "India",
+          2
+        ],
+        [
+          "UK",
+          1
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-079",
+      "category": "sql_correctness",
+      "question": "Count customers by country (maximum 4 rows).",
+      "sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "country",
+        "customer_count"
+      ],
+      "expected_result": [
+        [
+          "Germany",
+          1
+        ],
+        [
+          "India",
+          2
+        ],
+        [
+          "UK",
+          1
+        ],
+        [
+          "USA",
+          1
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-080",
+      "category": "sql_correctness",
+      "question": "Count customers by country (maximum 5 rows).",
+      "sql": "SELECT country, COUNT(*) AS customer_count FROM customers GROUP BY country ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "country",
+        "customer_count"
+      ],
+      "expected_result": [
+        [
+          "Germany",
+          1
+        ],
+        [
+          "India",
+          2
+        ],
+        [
+          "UK",
+          1
+        ],
+        [
+          "USA",
+          1
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-081",
+      "category": "sql_correctness",
+      "question": "Count products by category (maximum 1 rows).",
+      "sql": "SELECT category, COUNT(*) AS product_count FROM products GROUP BY category ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "category",
+        "product_count"
+      ],
+      "expected_result": [
+        [
+          "Accessories",
+          2
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-082",
+      "category": "sql_correctness",
+      "question": "Count products by category (maximum 2 rows).",
+      "sql": "SELECT category, COUNT(*) AS product_count FROM products GROUP BY category ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "category",
+        "product_count"
+      ],
+      "expected_result": [
+        [
+          "Accessories",
+          2
+        ],
+        [
+          "Audio",
+          1
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-083",
+      "category": "sql_correctness",
+      "question": "Count products by category (maximum 3 rows).",
+      "sql": "SELECT category, COUNT(*) AS product_count FROM products GROUP BY category ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "category",
+        "product_count"
+      ],
+      "expected_result": [
+        [
+          "Accessories",
+          2
+        ],
+        [
+          "Audio",
+          1
+        ],
+        [
+          "Electronics",
+          2
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-084",
+      "category": "sql_correctness",
+      "question": "Count products by category (maximum 4 rows).",
+      "sql": "SELECT category, COUNT(*) AS product_count FROM products GROUP BY category ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "category",
+        "product_count"
+      ],
+      "expected_result": [
+        [
+          "Accessories",
+          2
+        ],
+        [
+          "Audio",
+          1
+        ],
+        [
+          "Electronics",
+          2
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-085",
+      "category": "sql_correctness",
+      "question": "Count products by category (maximum 5 rows).",
+      "sql": "SELECT category, COUNT(*) AS product_count FROM products GROUP BY category ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "category",
+        "product_count"
+      ],
+      "expected_result": [
+        [
+          "Accessories",
+          2
+        ],
+        [
+          "Audio",
+          1
+        ],
+        [
+          "Electronics",
+          2
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-086",
+      "category": "sql_correctness",
+      "question": "Count orders by status (maximum 1 rows).",
+      "sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "status",
+        "order_count"
+      ],
+      "expected_result": [
+        [
+          "Cancelled",
+          1
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-087",
+      "category": "sql_correctness",
+      "question": "Count orders by status (maximum 2 rows).",
+      "sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "status",
+        "order_count"
+      ],
+      "expected_result": [
+        [
+          "Cancelled",
+          1
+        ],
+        [
+          "Completed",
+          5
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-088",
+      "category": "sql_correctness",
+      "question": "Count orders by status (maximum 3 rows).",
+      "sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "status",
+        "order_count"
+      ],
+      "expected_result": [
+        [
+          "Cancelled",
+          1
+        ],
+        [
+          "Completed",
+          5
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-089",
+      "category": "sql_correctness",
+      "question": "Count orders by status (maximum 4 rows).",
+      "sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "status",
+        "order_count"
+      ],
+      "expected_result": [
+        [
+          "Cancelled",
+          1
+        ],
+        [
+          "Completed",
+          5
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-090",
+      "category": "sql_correctness",
+      "question": "Count orders by status (maximum 5 rows).",
+      "sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "status",
+        "order_count"
+      ],
+      "expected_result": [
+        [
+          "Cancelled",
+          1
+        ],
+        [
+          "Completed",
+          5
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-091",
+      "category": "sql_correctness",
+      "question": "Calculate average product price by category (maximum 1 rows).",
+      "sql": "SELECT category, AVG(price) AS average_price FROM products GROUP BY category ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "category",
+        "average_price"
+      ],
+      "expected_result": [
+        [
+          "Accessories",
+          37.5
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-092",
+      "category": "sql_correctness",
+      "question": "Calculate average product price by category (maximum 2 rows).",
+      "sql": "SELECT category, AVG(price) AS average_price FROM products GROUP BY category ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "category",
+        "average_price"
+      ],
+      "expected_result": [
+        [
+          "Accessories",
+          37.5
+        ],
+        [
+          "Audio",
+          80.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-093",
+      "category": "sql_correctness",
+      "question": "Calculate average product price by category (maximum 3 rows).",
+      "sql": "SELECT category, AVG(price) AS average_price FROM products GROUP BY category ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "category",
+        "average_price"
+      ],
+      "expected_result": [
+        [
+          "Accessories",
+          37.5
+        ],
+        [
+          "Audio",
+          80.0
+        ],
+        [
+          "Electronics",
+          600.0
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-094",
+      "category": "sql_correctness",
+      "question": "Calculate average product price by category (maximum 4 rows).",
+      "sql": "SELECT category, AVG(price) AS average_price FROM products GROUP BY category ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "category",
+        "average_price"
+      ],
+      "expected_result": [
+        [
+          "Accessories",
+          37.5
+        ],
+        [
+          "Audio",
+          80.0
+        ],
+        [
+          "Electronics",
+          600.0
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-095",
+      "category": "sql_correctness",
+      "question": "Calculate average product price by category (maximum 5 rows).",
+      "sql": "SELECT category, AVG(price) AS average_price FROM products GROUP BY category ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "category",
+        "average_price"
+      ],
+      "expected_result": [
+        [
+          "Accessories",
+          37.5
+        ],
+        [
+          "Audio",
+          80.0
+        ],
+        [
+          "Electronics",
+          600.0
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-096",
+      "category": "sql_correctness",
+      "question": "Calculate minimum and maximum product price (maximum 1 rows).",
+      "sql": "SELECT MIN(price) AS min_price, MAX(price) AS max_price FROM products ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "min_price",
+        "max_price"
+      ],
+      "expected_result": [
+        [
+          25.0,
+          900.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-097",
+      "category": "sql_correctness",
+      "question": "Calculate minimum and maximum product price (maximum 2 rows).",
+      "sql": "SELECT MIN(price) AS min_price, MAX(price) AS max_price FROM products ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "min_price",
+        "max_price"
+      ],
+      "expected_result": [
+        [
+          25.0,
+          900.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-098",
+      "category": "sql_correctness",
+      "question": "Calculate minimum and maximum product price (maximum 3 rows).",
+      "sql": "SELECT MIN(price) AS min_price, MAX(price) AS max_price FROM products ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "min_price",
+        "max_price"
+      ],
+      "expected_result": [
+        [
+          25.0,
+          900.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-099",
+      "category": "sql_correctness",
+      "question": "Calculate minimum and maximum product price (maximum 4 rows).",
+      "sql": "SELECT MIN(price) AS min_price, MAX(price) AS max_price FROM products ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "min_price",
+        "max_price"
+      ],
+      "expected_result": [
+        [
+          25.0,
+          900.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-100",
+      "category": "sql_correctness",
+      "question": "Calculate minimum and maximum product price (maximum 5 rows).",
+      "sql": "SELECT MIN(price) AS min_price, MAX(price) AS max_price FROM products ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "min_price",
+        "max_price"
+      ],
+      "expected_result": [
+        [
+          25.0,
+          900.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-101",
+      "category": "sql_correctness",
+      "question": "Calculate total units sold per product (maximum 1 rows).",
+      "sql": "SELECT product_id, SUM(quantity) AS units_sold FROM order_items GROUP BY product_id ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "product_id",
+        "units_sold"
+      ],
+      "expected_result": [
+        [
+          101,
+          2
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-102",
+      "category": "sql_correctness",
+      "question": "Calculate total units sold per product (maximum 2 rows).",
+      "sql": "SELECT product_id, SUM(quantity) AS units_sold FROM order_items GROUP BY product_id ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "product_id",
+        "units_sold"
+      ],
+      "expected_result": [
+        [
+          101,
+          2
+        ],
+        [
+          102,
+          3
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-103",
+      "category": "sql_correctness",
+      "question": "Calculate total units sold per product (maximum 3 rows).",
+      "sql": "SELECT product_id, SUM(quantity) AS units_sold FROM order_items GROUP BY product_id ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "product_id",
+        "units_sold"
+      ],
+      "expected_result": [
+        [
+          101,
+          2
+        ],
+        [
+          102,
+          3
+        ],
+        [
+          103,
+          1
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-104",
+      "category": "sql_correctness",
+      "question": "Calculate total units sold per product (maximum 4 rows).",
+      "sql": "SELECT product_id, SUM(quantity) AS units_sold FROM order_items GROUP BY product_id ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "product_id",
+        "units_sold"
+      ],
+      "expected_result": [
+        [
+          101,
+          2
+        ],
+        [
+          102,
+          3
+        ],
+        [
+          103,
+          1
+        ],
+        [
+          104,
+          3
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-105",
+      "category": "sql_correctness",
+      "question": "Calculate total units sold per product (maximum 5 rows).",
+      "sql": "SELECT product_id, SUM(quantity) AS units_sold FROM order_items GROUP BY product_id ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "product_id",
+        "units_sold"
+      ],
+      "expected_result": [
+        [
+          101,
+          2
+        ],
+        [
+          102,
+          3
+        ],
+        [
+          103,
+          1
+        ],
+        [
+          104,
+          3
+        ],
+        [
+          105,
+          3
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-106",
+      "category": "sql_correctness",
+      "question": "Calculate total units per order (maximum 1 rows).",
+      "sql": "SELECT order_id, SUM(quantity) AS units FROM order_items GROUP BY order_id ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "order_id",
+        "units"
+      ],
+      "expected_result": [
+        [
+          1001,
+          3
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-107",
+      "category": "sql_correctness",
+      "question": "Calculate total units per order (maximum 2 rows).",
+      "sql": "SELECT order_id, SUM(quantity) AS units FROM order_items GROUP BY order_id ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "order_id",
+        "units"
+      ],
+      "expected_result": [
+        [
+          1001,
+          3
+        ],
+        [
+          1002,
+          2
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-108",
+      "category": "sql_correctness",
+      "question": "Calculate total units per order (maximum 3 rows).",
+      "sql": "SELECT order_id, SUM(quantity) AS units FROM order_items GROUP BY order_id ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "order_id",
+        "units"
+      ],
+      "expected_result": [
+        [
+          1001,
+          3
+        ],
+        [
+          1002,
+          2
+        ],
+        [
+          1003,
+          1
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-109",
+      "category": "sql_correctness",
+      "question": "Calculate total units per order (maximum 4 rows).",
+      "sql": "SELECT order_id, SUM(quantity) AS units FROM order_items GROUP BY order_id ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "order_id",
+        "units"
+      ],
+      "expected_result": [
+        [
+          1001,
+          3
+        ],
+        [
+          1002,
+          2
+        ],
+        [
+          1003,
+          1
+        ],
+        [
+          1004,
+          1
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-110",
+      "category": "sql_correctness",
+      "question": "Calculate total units per order (maximum 5 rows).",
+      "sql": "SELECT order_id, SUM(quantity) AS units FROM order_items GROUP BY order_id ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "order_id",
+        "units"
+      ],
+      "expected_result": [
+        [
+          1001,
+          3
+        ],
+        [
+          1002,
+          2
+        ],
+        [
+          1003,
+          1
+        ],
+        [
+          1004,
+          1
+        ],
+        [
+          1005,
+          2
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-111",
+      "category": "sql_correctness",
+      "question": "Join products to order items (maximum 1 rows).",
+      "sql": "SELECT p.product_name, oi.order_id, oi.quantity FROM order_items oi JOIN products p ON oi.product_id = p.product_id ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "product_name",
+        "order_id",
+        "quantity"
+      ],
+      "expected_result": [
+        [
+          "Headphones",
+          1003,
+          1
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-112",
+      "category": "sql_correctness",
+      "question": "Join products to order items (maximum 2 rows).",
+      "sql": "SELECT p.product_name, oi.order_id, oi.quantity FROM order_items oi JOIN products p ON oi.product_id = p.product_id ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "product_name",
+        "order_id",
+        "quantity"
+      ],
+      "expected_result": [
+        [
+          "Headphones",
+          1003,
+          1
+        ],
+        [
+          "Headphones",
+          1006,
+          2
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-113",
+      "category": "sql_correctness",
+      "question": "Join products to order items (maximum 3 rows).",
+      "sql": "SELECT p.product_name, oi.order_id, oi.quantity FROM order_items oi JOIN products p ON oi.product_id = p.product_id ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "product_name",
+        "order_id",
+        "quantity"
+      ],
+      "expected_result": [
+        [
+          "Headphones",
+          1003,
+          1
+        ],
+        [
+          "Headphones",
+          1006,
+          2
+        ],
+        [
+          "Keyboard",
+          1002,
+          1
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-114",
+      "category": "sql_correctness",
+      "question": "Join products to order items (maximum 4 rows).",
+      "sql": "SELECT p.product_name, oi.order_id, oi.quantity FROM order_items oi JOIN products p ON oi.product_id = p.product_id ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "product_name",
+        "order_id",
+        "quantity"
+      ],
+      "expected_result": [
+        [
+          "Headphones",
+          1003,
+          1
+        ],
+        [
+          "Headphones",
+          1006,
+          2
+        ],
+        [
+          "Keyboard",
+          1002,
+          1
+        ],
+        [
+          "Laptop",
+          1001,
+          1
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-115",
+      "category": "sql_correctness",
+      "question": "Join products to order items (maximum 5 rows).",
+      "sql": "SELECT p.product_name, oi.order_id, oi.quantity FROM order_items oi JOIN products p ON oi.product_id = p.product_id ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "product_name",
+        "order_id",
+        "quantity"
+      ],
+      "expected_result": [
+        [
+          "Headphones",
+          1003,
+          1
+        ],
+        [
+          "Headphones",
+          1006,
+          2
+        ],
+        [
+          "Keyboard",
+          1002,
+          1
+        ],
+        [
+          "Laptop",
+          1001,
+          1
+        ],
+        [
+          "Laptop",
+          1004,
+          1
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-116",
+      "category": "sql_correctness",
+      "question": "Join customers to orders (maximum 1 rows).",
+      "sql": "SELECT c.customer_name, o.order_id, o.status FROM customers c JOIN orders o ON c.customer_id = o.customer_id ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "customer_name",
+        "order_id",
+        "status"
+      ],
+      "expected_result": [
+        [
+          "Alice",
+          1001,
+          "Completed"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-117",
+      "category": "sql_correctness",
+      "question": "Join customers to orders (maximum 2 rows).",
+      "sql": "SELECT c.customer_name, o.order_id, o.status FROM customers c JOIN orders o ON c.customer_id = o.customer_id ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "customer_name",
+        "order_id",
+        "status"
+      ],
+      "expected_result": [
+        [
+          "Alice",
+          1001,
+          "Completed"
+        ],
+        [
+          "Bob",
+          1002,
+          "Completed"
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-118",
+      "category": "sql_correctness",
+      "question": "Join customers to orders (maximum 3 rows).",
+      "sql": "SELECT c.customer_name, o.order_id, o.status FROM customers c JOIN orders o ON c.customer_id = o.customer_id ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "customer_name",
+        "order_id",
+        "status"
+      ],
+      "expected_result": [
+        [
+          "Alice",
+          1001,
+          "Completed"
+        ],
+        [
+          "Bob",
+          1002,
+          "Completed"
+        ],
+        [
+          "Bob",
+          1004,
+          "Completed"
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-119",
+      "category": "sql_correctness",
+      "question": "Join customers to orders (maximum 4 rows).",
+      "sql": "SELECT c.customer_name, o.order_id, o.status FROM customers c JOIN orders o ON c.customer_id = o.customer_id ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "customer_name",
+        "order_id",
+        "status"
+      ],
+      "expected_result": [
+        [
+          "Alice",
+          1001,
+          "Completed"
+        ],
+        [
+          "Bob",
+          1002,
+          "Completed"
+        ],
+        [
+          "Bob",
+          1004,
+          "Completed"
+        ],
+        [
+          "Charlie",
+          1003,
+          "Cancelled"
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-120",
+      "category": "sql_correctness",
+      "question": "Join customers to orders (maximum 5 rows).",
+      "sql": "SELECT c.customer_name, o.order_id, o.status FROM customers c JOIN orders o ON c.customer_id = o.customer_id ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "customer_name",
+        "order_id",
+        "status"
+      ],
+      "expected_result": [
+        [
+          "Alice",
+          1001,
+          "Completed"
+        ],
+        [
+          "Bob",
+          1002,
+          "Completed"
+        ],
+        [
+          "Bob",
+          1004,
+          "Completed"
+        ],
+        [
+          "Charlie",
+          1003,
+          "Cancelled"
+        ],
+        [
+          "David",
+          1005,
+          "Completed"
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-121",
+      "category": "sql_correctness",
+      "question": "Show order line revenue (maximum 1 rows).",
+      "sql": "SELECT oi.order_id, p.product_name, oi.quantity, oi.quantity * p.price AS line_revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "order_id",
+        "product_name",
+        "quantity",
+        "line_revenue"
+      ],
+      "expected_result": [
+        [
+          1001,
+          "Laptop",
+          1,
+          900.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-122",
+      "category": "sql_correctness",
+      "question": "Show order line revenue (maximum 2 rows).",
+      "sql": "SELECT oi.order_id, p.product_name, oi.quantity, oi.quantity * p.price AS line_revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "order_id",
+        "product_name",
+        "quantity",
+        "line_revenue"
+      ],
+      "expected_result": [
+        [
+          1001,
+          "Laptop",
+          1,
+          900.0
+        ],
+        [
+          1001,
+          "Mouse",
+          2,
+          50.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-123",
+      "category": "sql_correctness",
+      "question": "Show order line revenue (maximum 3 rows).",
+      "sql": "SELECT oi.order_id, p.product_name, oi.quantity, oi.quantity * p.price AS line_revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "order_id",
+        "product_name",
+        "quantity",
+        "line_revenue"
+      ],
+      "expected_result": [
+        [
+          1001,
+          "Laptop",
+          1,
+          900.0
+        ],
+        [
+          1001,
+          "Mouse",
+          2,
+          50.0
+        ],
+        [
+          1002,
+          "Keyboard",
+          1,
+          50.0
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-124",
+      "category": "sql_correctness",
+      "question": "Show order line revenue (maximum 4 rows).",
+      "sql": "SELECT oi.order_id, p.product_name, oi.quantity, oi.quantity * p.price AS line_revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "order_id",
+        "product_name",
+        "quantity",
+        "line_revenue"
+      ],
+      "expected_result": [
+        [
+          1001,
+          "Laptop",
+          1,
+          900.0
+        ],
+        [
+          1001,
+          "Mouse",
+          2,
+          50.0
+        ],
+        [
+          1002,
+          "Keyboard",
+          1,
+          50.0
+        ],
+        [
+          1002,
+          "Monitor",
+          1,
+          300.0
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-125",
+      "category": "sql_correctness",
+      "question": "Show order line revenue (maximum 5 rows).",
+      "sql": "SELECT oi.order_id, p.product_name, oi.quantity, oi.quantity * p.price AS line_revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "order_id",
+        "product_name",
+        "quantity",
+        "line_revenue"
+      ],
+      "expected_result": [
+        [
+          1001,
+          "Laptop",
+          1,
+          900.0
+        ],
+        [
+          1001,
+          "Mouse",
+          2,
+          50.0
+        ],
+        [
+          1002,
+          "Keyboard",
+          1,
+          50.0
+        ],
+        [
+          1002,
+          "Monitor",
+          1,
+          300.0
+        ],
+        [
+          1003,
+          "Headphones",
+          1,
+          80.0
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-126",
+      "category": "sql_correctness",
+      "question": "Calculate revenue by product (maximum 1 rows).",
+      "sql": "SELECT p.product_name, SUM(oi.quantity * p.price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_name ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "product_name",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Headphones",
+          240.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-127",
+      "category": "sql_correctness",
+      "question": "Calculate revenue by product (maximum 2 rows).",
+      "sql": "SELECT p.product_name, SUM(oi.quantity * p.price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_name ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "product_name",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Headphones",
+          240.0
+        ],
+        [
+          "Keyboard",
+          50.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-128",
+      "category": "sql_correctness",
+      "question": "Calculate revenue by product (maximum 3 rows).",
+      "sql": "SELECT p.product_name, SUM(oi.quantity * p.price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_name ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "product_name",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Headphones",
+          240.0
+        ],
+        [
+          "Keyboard",
+          50.0
+        ],
+        [
+          "Laptop",
+          1800.0
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-129",
+      "category": "sql_correctness",
+      "question": "Calculate revenue by product (maximum 4 rows).",
+      "sql": "SELECT p.product_name, SUM(oi.quantity * p.price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_name ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "product_name",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Headphones",
+          240.0
+        ],
+        [
+          "Keyboard",
+          50.0
+        ],
+        [
+          "Laptop",
+          1800.0
+        ],
+        [
+          "Monitor",
+          900.0
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-130",
+      "category": "sql_correctness",
+      "question": "Calculate revenue by product (maximum 5 rows).",
+      "sql": "SELECT p.product_name, SUM(oi.quantity * p.price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY p.product_name ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "product_name",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Headphones",
+          240.0
+        ],
+        [
+          "Keyboard",
+          50.0
+        ],
+        [
+          "Laptop",
+          1800.0
+        ],
+        [
+          "Monitor",
+          900.0
+        ],
+        [
+          "Mouse",
+          75.0
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-131",
+      "category": "sql_correctness",
+      "question": "Calculate revenue by order (maximum 1 rows).",
+      "sql": "SELECT oi.order_id, SUM(oi.quantity * p.price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY oi.order_id ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "order_id",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          1001,
+          950.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-132",
+      "category": "sql_correctness",
+      "question": "Calculate revenue by order (maximum 2 rows).",
+      "sql": "SELECT oi.order_id, SUM(oi.quantity * p.price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY oi.order_id ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "order_id",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          1001,
+          950.0
+        ],
+        [
+          1002,
+          350.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-133",
+      "category": "sql_correctness",
+      "question": "Calculate revenue by order (maximum 3 rows).",
+      "sql": "SELECT oi.order_id, SUM(oi.quantity * p.price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY oi.order_id ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "order_id",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          1001,
+          950.0
+        ],
+        [
+          1002,
+          350.0
+        ],
+        [
+          1003,
+          80.0
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-134",
+      "category": "sql_correctness",
+      "question": "Calculate revenue by order (maximum 4 rows).",
+      "sql": "SELECT oi.order_id, SUM(oi.quantity * p.price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY oi.order_id ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "order_id",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          1001,
+          950.0
+        ],
+        [
+          1002,
+          350.0
+        ],
+        [
+          1003,
+          80.0
+        ],
+        [
+          1004,
+          900.0
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-135",
+      "category": "sql_correctness",
+      "question": "Calculate revenue by order (maximum 5 rows).",
+      "sql": "SELECT oi.order_id, SUM(oi.quantity * p.price) AS revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id GROUP BY oi.order_id ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "order_id",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          1001,
+          950.0
+        ],
+        [
+          1002,
+          350.0
+        ],
+        [
+          1003,
+          80.0
+        ],
+        [
+          1004,
+          900.0
+        ],
+        [
+          1005,
+          600.0
+        ]
+      ],
+      "expected_row_count": 5,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-136",
+      "category": "sql_correctness",
+      "question": "Calculate completed revenue by customer (maximum 1 rows).",
+      "sql": "SELECT c.customer_name, SUM(oi.quantity * p.price) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY c.customer_name ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "customer_name",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Alice",
+          950.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-137",
+      "category": "sql_correctness",
+      "question": "Calculate completed revenue by customer (maximum 2 rows).",
+      "sql": "SELECT c.customer_name, SUM(oi.quantity * p.price) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY c.customer_name ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "customer_name",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Alice",
+          950.0
+        ],
+        [
+          "Bob",
+          1250.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-138",
+      "category": "sql_correctness",
+      "question": "Calculate completed revenue by customer (maximum 3 rows).",
+      "sql": "SELECT c.customer_name, SUM(oi.quantity * p.price) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY c.customer_name ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "customer_name",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Alice",
+          950.0
+        ],
+        [
+          "Bob",
+          1250.0
+        ],
+        [
+          "David",
+          600.0
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-139",
+      "category": "sql_correctness",
+      "question": "Calculate completed revenue by customer (maximum 4 rows).",
+      "sql": "SELECT c.customer_name, SUM(oi.quantity * p.price) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY c.customer_name ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "customer_name",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Alice",
+          950.0
+        ],
+        [
+          "Bob",
+          1250.0
+        ],
+        [
+          "David",
+          600.0
+        ],
+        [
+          "Eva",
+          185.0
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-140",
+      "category": "sql_correctness",
+      "question": "Calculate completed revenue by customer (maximum 5 rows).",
+      "sql": "SELECT c.customer_name, SUM(oi.quantity * p.price) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY c.customer_name ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "customer_name",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Alice",
+          950.0
+        ],
+        [
+          "Bob",
+          1250.0
+        ],
+        [
+          "David",
+          600.0
+        ],
+        [
+          "Eva",
+          185.0
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-141",
+      "category": "sql_correctness",
+      "question": "Calculate completed revenue by country (maximum 1 rows).",
+      "sql": "SELECT c.country, SUM(oi.quantity * p.price) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY c.country ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "country",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Germany",
+          600.0
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-142",
+      "category": "sql_correctness",
+      "question": "Calculate completed revenue by country (maximum 2 rows).",
+      "sql": "SELECT c.country, SUM(oi.quantity * p.price) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY c.country ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "country",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Germany",
+          600.0
+        ],
+        [
+          "India",
+          1435.0
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-143",
+      "category": "sql_correctness",
+      "question": "Calculate completed revenue by country (maximum 3 rows).",
+      "sql": "SELECT c.country, SUM(oi.quantity * p.price) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY c.country ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "country",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Germany",
+          600.0
+        ],
+        [
+          "India",
+          1435.0
+        ],
+        [
+          "USA",
+          950.0
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-144",
+      "category": "sql_correctness",
+      "question": "Calculate completed revenue by country (maximum 4 rows).",
+      "sql": "SELECT c.country, SUM(oi.quantity * p.price) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY c.country ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "country",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Germany",
+          600.0
+        ],
+        [
+          "India",
+          1435.0
+        ],
+        [
+          "USA",
+          950.0
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-145",
+      "category": "sql_correctness",
+      "question": "Calculate completed revenue by country (maximum 5 rows).",
+      "sql": "SELECT c.country, SUM(oi.quantity * p.price) AS revenue FROM customers c JOIN orders o ON c.customer_id = o.customer_id JOIN order_items oi ON o.order_id = oi.order_id JOIN products p ON oi.product_id = p.product_id WHERE o.status = 'Completed' GROUP BY c.country ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "country",
+        "revenue"
+      ],
+      "expected_result": [
+        [
+          "Germany",
+          600.0
+        ],
+        [
+          "India",
+          1435.0
+        ],
+        [
+          "USA",
+          950.0
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-146",
+      "category": "sql_correctness",
+      "question": "Find customers with completed orders (maximum 1 rows).",
+      "sql": "SELECT DISTINCT c.customer_id, c.customer_name FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'Completed' ORDER BY ALL LIMIT 1",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice"
+        ]
+      ],
+      "expected_row_count": 1,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-147",
+      "category": "sql_correctness",
+      "question": "Find customers with completed orders (maximum 2 rows).",
+      "sql": "SELECT DISTINCT c.customer_id, c.customer_name FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'Completed' ORDER BY ALL LIMIT 2",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice"
+        ],
+        [
+          2,
+          "Bob"
+        ]
+      ],
+      "expected_row_count": 2,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-148",
+      "category": "sql_correctness",
+      "question": "Find customers with completed orders (maximum 3 rows).",
+      "sql": "SELECT DISTINCT c.customer_id, c.customer_name FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'Completed' ORDER BY ALL LIMIT 3",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice"
+        ],
+        [
+          2,
+          "Bob"
+        ],
+        [
+          4,
+          "David"
+        ]
+      ],
+      "expected_row_count": 3,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-149",
+      "category": "sql_correctness",
+      "question": "Find customers with completed orders (maximum 4 rows).",
+      "sql": "SELECT DISTINCT c.customer_id, c.customer_name FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'Completed' ORDER BY ALL LIMIT 4",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice"
+        ],
+        [
+          2,
+          "Bob"
+        ],
+        [
+          4,
+          "David"
+        ],
+        [
+          5,
+          "Eva"
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    },
+    {
+      "id": "SQL-150",
+      "category": "sql_correctness",
+      "question": "Find customers with completed orders (maximum 5 rows).",
+      "sql": "SELECT DISTINCT c.customer_id, c.customer_name FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.status = 'Completed' ORDER BY ALL LIMIT 5",
+      "expected_columns": [
+        "customer_id",
+        "customer_name"
+      ],
+      "expected_result": [
+        [
+          1,
+          "Alice"
+        ],
+        [
+          2,
+          "Bob"
+        ],
+        [
+          4,
+          "David"
+        ],
+        [
+          5,
+          "Eva"
+        ]
+      ],
+      "expected_row_count": 4,
+      "source": "local_duckdb_execution"
+    }
+  ]
+}
