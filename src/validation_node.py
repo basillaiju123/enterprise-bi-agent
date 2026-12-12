@@ -63,6 +63,17 @@ def validate_sql_node(state: AgentState) -> AgentState:
             "approval_status": "not_required",
         }
 
+    # Suspicious tautologies are rejected before HITL; do not expose the
+    # generated statement as an approvable query.
+    if message.startswith("Potential SQL injection detected:"):
+        return {
+            **state,
+            "generated_sql": "",
+            "validation_error": message,
+            "approval_required": False,
+            "approval_status": "not_required",
+        }
+
     # Invalid SQL is rejected here rather than being sent to the approval
     # node. Approval is only meaningful for syntactically valid SQL.
     return {
