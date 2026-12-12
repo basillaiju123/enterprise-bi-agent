@@ -1,6 +1,13 @@
 """Pure routing and response-status helpers for the BI agent."""
 
 
+def route_after_generation(state: dict) -> str:
+    """Stop model refusals before SQL validation, approval, or execution."""
+    if state.get("generation_refusal", False):
+        return "refusal"
+    return "validate"
+
+
 def route_after_retrieval(state: dict) -> str:
     """Reject irrelevant questions before cache validation or SQL generation."""
     if not state.get("retrieval_relevant", False):
@@ -12,6 +19,8 @@ def route_after_retrieval(state: dict) -> str:
 
 def get_query_status(result: dict) -> str:
     """Map the final graph state to a stable API status."""
+    if result.get("generation_refusal", False):
+        return "rejected"
     if not result.get("retrieval_relevant", False):
         return "rejected"
     if result.get("approval_required", False):
