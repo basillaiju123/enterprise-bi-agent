@@ -50,9 +50,11 @@ def check_approval_required(state: AgentState) -> AgentState:
             "approval_status": "not_required",
         }
 
-    except Exception:
+    except Exception as error:
+        # Unparsable or non-SQL text must never become an approval request.
         return {
             **state,
-            "approval_required": True,
-            "approval_status": "pending",
+            "approval_required": False,
+            "approval_status": "not_required",
+            "validation_error": state.get("validation_error") or f"Invalid SQL cannot be approved: {error}",
         }
