@@ -67,3 +67,52 @@ def test_execution_blocks_unauthorized_query():
     assert result["authorization_error"] != ""
     assert "not authorized" in result["authorization_error"]
     assert result["query_result"] == []
+
+def test_validation_rejects_viewer_orders_before_hitl():
+    from src.validation_node import validate_sql_node
+    from src.graph_routing import route_after_validation
+
+    state = {
+        "user_question": "Show me all orders",
+        "user_role": "viewer",
+        "generated_sql": "SELECT * FROM orders ORDER BY order_id;",
+        "validation_error": "",
+        "authorization_error": "",
+        "execution_error": "",
+        "query_result": [],
+        "approval_required": False,
+        "approval_status": "",
+        "generation_refusal": False,
+        "refusal_message": "",
+    }
+
+    result = validate_sql_node(state)
+
+    assert "not authorized" in result["authorization_error"]
+    assert result["approval_required"] is False
+    assert result["approval_status"] == "not_required"
+    assert route_after_validation(result) == "reject"
+
+
+def test_validation_allows_viewer_customers_before_hitl():
+    from src.validation_node import validate_sql_node
+    from src.graph_routing import route_after_validation
+
+    state = {
+        "user_question": "Show customers",
+        "user_role": "viewer",
+        "generated_sql": "SELECT * FROM customers;",
+        "validation_error": "",
+        "authorization_error": "",
+        "execution_error": "",
+        "query_result": [],
+        "approval_required": False,
+        "approval_status": "",
+        "generation_refusal": False,
+        "refusal_message": "",
+    }
+
+    result = validate_sql_node(state)
+
+    assert result["authorization_error"] == ""
+    assert route_after_validation(result) == "approve"
