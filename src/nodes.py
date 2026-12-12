@@ -104,6 +104,23 @@ def _generate_with_rate_limit_retry(prompt: str):
 
             time.sleep(wait_seconds)
 
+def _is_refusal_response(text: str) -> bool:
+    """Identify common natural-language refusals returned instead of SQL."""
+    normalized = text.strip().lower()
+    refusal_prefixes = (
+        "i'm sorry",
+        "i am sorry",
+        "sorry,",
+        "i cannot",
+        "i can't",
+        "i am unable",
+        "i'm unable",
+        "i won't",
+        "i will not",
+    )
+    return normalized.startswith(refusal_prefixes)
+
+
 @observe(name="generate_sql")
 def generate_sql_node(state: AgentState) -> AgentState:
 
@@ -229,7 +246,22 @@ Return SQL only.
     message = response.choices[0].message.content or ""
     sql = message.strip()
 
+    # A model refusal is not SQL. Stop it before validation, HITL, or execution.
+    if _is_refusal_response(sql):
+        return {
+            **state,
+            "generated_sql": "",
+            "generation_refusal": True,
+            "refusal_message": sql,
+            "validation_error": "",
+            "execution_error": "",
+            "approval_required": False,
+            "approval_status": "not_required",
+        }
+
     return {
         **state,
         "generated_sql": sql,
+        "generation_refusal": False,
+        "refusal_message": "",
     }
