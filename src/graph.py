@@ -14,7 +14,7 @@ from src.validation_node import validate_sql_node
 from src.execution_node import execute_sql_node
 
 from src.router import route_after_execution
-from src.graph_routing import route_after_retrieval
+from src.graph_routing import route_after_retrieval, route_after_generation
 from src.correction_node import correction_node
 
 from src.evaluation_node import evaluate_sql_node
@@ -93,9 +93,13 @@ builder.add_conditional_edges(
     },
 )
 
-builder.add_edge(
+builder.add_conditional_edges(
     "generate_sql",
-    "validate_sql",
+    route_after_generation,
+    {
+        "refusal": END,
+        "validate": "validate_sql",
+    },
 )
 
 
