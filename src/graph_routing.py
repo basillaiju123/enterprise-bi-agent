@@ -8,6 +8,15 @@ def route_after_generation(state: dict) -> str:
     return "validate"
 
 
+def route_after_validation(state: dict) -> str:
+    """Only syntactically valid SQL may proceed to approval or execution."""
+    if state.get("generation_refusal", False):
+        return "reject"
+    if state.get("validation_error"):
+        return "reject"
+    return "approve"
+
+
 def route_after_retrieval(state: dict) -> str:
     """Reject irrelevant questions before cache validation or SQL generation."""
     if not state.get("retrieval_relevant", False):
