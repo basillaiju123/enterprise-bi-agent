@@ -14,7 +14,7 @@ from src.validation_node import validate_sql_node
 from src.execution_node import execute_sql_node
 
 from src.router import route_after_execution
-from src.graph_routing import route_after_retrieval, route_after_generation
+from src.graph_routing import route_after_retrieval, route_after_generation, route_after_validation
 from src.correction_node import correction_node
 
 from src.evaluation_node import evaluate_sql_node
@@ -107,9 +107,13 @@ builder.add_conditional_edges(
 # Validation → HITL Check
 # =========================================================
 
-builder.add_edge(
+builder.add_conditional_edges(
     "validate_sql",
-    "check_approval",
+    route_after_validation,
+    {
+        "reject": END,
+        "approve": "check_approval",
+    },
 )
 
 
