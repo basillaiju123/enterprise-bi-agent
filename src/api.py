@@ -149,6 +149,7 @@ def query_database(request: QueryRequest):
             or result.get("execution_error", "")
             or result.get("validation_error", "")
             or result.get("retrieval_error", "")
+            or result.get("refusal_message", "")
         )
 
         # -------------------------------------------------
