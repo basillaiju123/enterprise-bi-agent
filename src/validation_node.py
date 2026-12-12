@@ -2,6 +2,7 @@ from langfuse import observe
 
 from src.graph_state import AgentState
 from src.guardrails.validator import validate_sql
+from src.security.sql_authorizer import authorize_sql
 
 
 def _looks_like_model_refusal(text: str) -> bool:
@@ -25,9 +26,25 @@ def validate_sql_node(state: AgentState) -> AgentState:
     is_valid, message = validate_sql(sql)
 
     if is_valid:
+        is_authorized, authorization_message = authorize_sql(
+            sql,
+            state.get("user_role", "analyst"),
+        )
+        if not is_authorized:
+            return {
+                **state,
+                "validation_error": "",
+                "authorization_error": authorization_message,
+                "approval_required": False,
+                "approval_status": "not_required",
+                "generation_refusal": False,
+                "refusal_message": "",
+            }
+
         return {
             **state,
             "validation_error": "",
+            "authorization_error": "",
             "generation_refusal": False,
             "refusal_message": "",
         }
