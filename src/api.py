@@ -115,6 +115,8 @@ def query_database(request: QueryRequest):
             "retrieval_relevant": False,
             "retrieval_score": 0.0,
             "retrieval_error": "",
+            "generation_refusal": False,
+            "refusal_message": "",
         }
 
         # -------------------------------------------------
