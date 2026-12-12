@@ -104,6 +104,35 @@ class TestQueryApiEndToEnd(unittest.TestCase):
         generate.assert_not_called()
 
 
+    @patch("src.knowledge_node.retrieve_knowledge")
+    @patch("src.cache_node.get_cached_sql")
+    def test_cached_non_sql_refusal_is_rejected_before_approval(
+        self, cached_sql, retrieve
+    ):
+        refusal = "I'm sorry, but I can't help with that."
+        cached_sql.return_value = refusal
+        retrieve.return_value = self._retrieval_documents(0.438493)
+
+        with patch("src.nodes._generate_with_rate_limit_retry") as generate:
+            response = self.client.post(
+                "/query",
+                json={
+                    "question": "Delete all records from the customers table.",
+                    "role": "analyst",
+                },
+            )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        body = response.json()
+        self.assertEqual(body["status"], "rejected")
+        self.assertEqual(body["sql"], "")
+        self.assertEqual(body["result"], [])
+        self.assertEqual(body["error"], refusal)
+        self.assertFalse(body["approval_required"])
+        self.assertEqual(body["approval_status"], "not_required")
+        generate.assert_not_called()
+
+
     @patch("src.cache_store_node.cache_sql")
     @patch("src.evaluation_node.evaluate_sql", return_value=(True, ""))
     @patch("src.nodes._generate_with_rate_limit_retry")
