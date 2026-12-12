@@ -23,3 +23,5 @@ class AgentState(TypedDict):
     retrieval_relevant: bool
     retrieval_score: float
     retrieval_error: str
+    generation_refusal: bool
+    refusal_message: str
