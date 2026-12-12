@@ -34,6 +34,10 @@ def get_query_status(result: dict) -> str:
         return "rejected"
     if result.get("authorization_error"):
         return "rejected"
+    if str(result.get("validation_error", "")).startswith(
+        "Potential SQL injection detected:"
+    ):
+        return "rejected"
     if result.get("approval_required", False):
         return "awaiting_approval"
     if (
