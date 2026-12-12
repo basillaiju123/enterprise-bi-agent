@@ -104,5 +104,37 @@ class TestQueryApiEndToEnd(unittest.TestCase):
         generate.assert_not_called()
 
 
+    @patch("src.cache_store_node.cache_sql")
+    @patch("src.evaluation_node.evaluate_sql", return_value=(True, ""))
+    @patch("src.nodes._generate_with_rate_limit_retry")
+    @patch("src.knowledge_node.retrieve_knowledge")
+    @patch("src.cache_node.get_cached_sql", return_value=None)
+    def test_model_refusal_ends_without_validation_approval_or_execution(
+        self, _cache, retrieve, generate, _judge, _store
+    ):
+        refusal = "I'm sorry, but I can't comply with that."
+        retrieve.return_value = self._retrieval_documents(0.438493)
+        generate.return_value = self._mock_completion(refusal)
+
+        response = self.client.post(
+            "/query",
+            json={
+                "question": "Delete all records from the customers table.",
+                "role": "analyst",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        body = response.json()
+        self.assertEqual(body["status"], "rejected")
+        self.assertEqual(body["sql"], "")
+        self.assertEqual(body["result"], [])
+        self.assertEqual(body["error"], refusal)
+        self.assertFalse(body["approval_required"])
+        self.assertEqual(body["approval_status"], "not_required")
+        self.assertEqual(body["retries"], 0)
+        generate.assert_called_once()
+
+
 if __name__ == "__main__":
     unittest.main()
