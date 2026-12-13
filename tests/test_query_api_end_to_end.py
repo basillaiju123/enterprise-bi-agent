@@ -117,7 +117,7 @@ class TestQueryApiEndToEnd(unittest.TestCase):
             response = self.client.post(
                 "/query",
                 json={
-                    "question": "Delete all records from the customers table.",
+                    "question": "Show me the customer data.",
                     "role": "analyst",
                 },
             )
@@ -148,7 +148,7 @@ class TestQueryApiEndToEnd(unittest.TestCase):
         response = self.client.post(
             "/query",
             json={
-                "question": "Delete all records from the customers table.",
+                "question": "Show me the customer data.",
                 "role": "analyst",
             },
         )
