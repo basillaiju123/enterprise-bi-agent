@@ -12,8 +12,28 @@ FORBIDDEN_EXPRESSIONS = (
 )
 
 
+def _is_constant_true_predicate(node: exp.Expression) -> bool:
+    """Return whether an expression is a tautology made only from literals."""
+    if isinstance(node, exp.Boolean):
+        return node.this is True
+    if isinstance(node, exp.EQ):
+        left, right = node.this, node.expression
+        return (
+            isinstance(left, exp.Literal)
+            and isinstance(right, exp.Literal)
+            and left.is_string == right.is_string
+            and left.this == right.this
+        )
+    return False
+
+
 def _contains_tautological_predicate(parsed: exp.Expression) -> bool:
-    """Detect constant-true comparisons inside SQL filter predicates."""
+    """Detect tautologies OR-ed with a predicate that references table data.
+
+    Constant-only predicates such as SELECT 1 WHERE 1 = 1 are valid SQL.
+    Reject the injection pattern where a tautology is OR-ed with a column
+    predicate, bypassing the intended filter.
+    """
     predicate_roots = []
     for node in parsed.walk():
         if isinstance(node, (exp.Where, exp.Having)):
@@ -23,15 +43,23 @@ def _contains_tautological_predicate(parsed: exp.Expression) -> bool:
 
     for root in predicate_roots:
         for node in root.walk():
-            if isinstance(node, exp.Boolean) and node.this is True:
+            if not isinstance(node, exp.Or):
+                continue
+            left, right = node.this, node.expression
+            left_is_tautology = any(
+                _is_constant_true_predicate(child) for child in left.walk()
+            )
+            right_is_tautology = any(
+                _is_constant_true_predicate(child) for child in right.walk()
+            )
+            left_has_column = any(isinstance(child, exp.Column) for child in left.walk())
+            right_has_column = any(isinstance(child, exp.Column) for child in right.walk())
+            if (
+                (left_is_tautology and right_has_column)
+                or (right_is_tautology and left_has_column)
+            ):
                 return True
-            if isinstance(node, exp.EQ):
-                left, right = node.this, node.expression
-                if isinstance(left, exp.Literal) and isinstance(right, exp.Literal):
-                    if left.is_string == right.is_string and left.this == right.this:
-                        return True
     return False
-
 
 def validate_sql(sql: str) -> tuple[bool, str]:
     """
