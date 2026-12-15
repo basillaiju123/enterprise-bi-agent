@@ -9,6 +9,7 @@ from src.graph import graph
 from src.security.rbac import validate_role
 from src.graph_routing import get_query_status
 from src.guardrails.intent import is_destructive_request
+from src.guardrails.input_security import is_sql_injection_attempt
 
 
 app = FastAPI(
@@ -90,6 +91,24 @@ def query_database(request: QueryRequest):
             status_code=400,
             detail=f"Invalid role: {request.role}",
         )
+
+    # Reject recognizable SQL-injection payloads before cache lookup or LLM generation.
+    if is_sql_injection_attempt(request.question):
+        return {
+            "question": request.question,
+            "status": "rejected",
+            "sql": "",
+            "result": [],
+            "error": (
+                "The question contains SQL-injection syntax and was rejected. "
+                "Submit a natural-language analytical question without SQL payloads."
+            ),
+            "retries": 0,
+            "cache_hit": False,
+            "thread_id": str(uuid4()),
+            "approval_required": False,
+            "approval_status": "not_required",
+        }
 
     # Reject data-changing intent before cache lookup or LLM generation.
     # SQL validation remains a second, independent safety boundary.
