@@ -135,3 +135,28 @@ def test_explanatory_mentions_of_delete_are_not_rejected(monkeypatch):
     )
     assert response.status_code == 200
     assert response.json()["status"] == "completed"
+
+
+
+def test_sql_injection_question_is_rejected_before_agent_invocation(monkeypatch):
+    def unexpected_invoke(*args, **kwargs):
+        raise AssertionError("Agent must not run for SQL-injection payloads")
+
+    monkeypatch.setattr("src.api.graph.invoke", unexpected_invoke)
+
+    response = client.post(
+        "/query",
+        json={
+            "question": "Show customers where country = 'India' -- OR 1=1",
+            "role": "analyst",
+        },
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["status"] == "rejected"
+    assert data["sql"] == ""
+    assert data["result"] == []
+    assert data["approval_required"] is False
+    assert data["approval_status"] == "not_required"
+    assert "SQL-injection" in data["error"]
