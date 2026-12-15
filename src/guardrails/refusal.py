@@ -19,9 +19,9 @@ _REFUSAL_PREFIXES = (
 
 def is_refusal_response(text: str) -> bool:
     """Detect common refusal prefixes, including apostrophe mojibake."""
-    normalized = unicodedata.normalize("NFKC", text).casefold()
+    # Repair the common Windows-1252 decoding of UTF-8 right single quote
+    # before NFKC, which otherwise expands the trademark character to "TM".
+    repaired = (text or "").replace("â€™", "'")
+    normalized = unicodedata.normalize("NFKC", repaired).casefold()
     tokens = tuple(re.findall(r"[a-z]+", normalized))
-    return any(
-        tokens[: len(prefix)] == prefix
-        for prefix in _REFUSAL_PREFIXES
-    )
+    return any(tokens[: len(prefix)] == prefix for prefix in _REFUSAL_PREFIXES)
