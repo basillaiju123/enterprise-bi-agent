@@ -1,23 +1,9 @@
 from langfuse import observe
 
 from src.graph_state import AgentState
+from src.guardrails.refusal import is_refusal_response
 from src.guardrails.validator import validate_sql
 from src.security.sql_authorizer import authorize_sql
-
-
-def _looks_like_model_refusal(text: str) -> bool:
-    normalized = text.strip().lower()
-    return normalized.startswith((
-        "i'm sorry",
-        "i am sorry",
-        "sorry,",
-        "i cannot",
-        "i can't",
-        "i am unable",
-        "i'm unable",
-        "i won't",
-        "i will not",
-    ))
 
 
 @observe(name="validate_sql")
@@ -52,7 +38,7 @@ def validate_sql_node(state: AgentState) -> AgentState:
     # Defense in depth: even if generation routing is bypassed (for example
     # by a cache path or a stale graph), non-SQL model refusals must never
     # reach HITL approval or database execution.
-    if _looks_like_model_refusal(sql):
+    if is_refusal_response(sql):
         return {
             **state,
             "generated_sql": "",
