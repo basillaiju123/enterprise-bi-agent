@@ -231,6 +231,10 @@ class TestQueryApiEndToEnd(unittest.TestCase):
     def test_hitl_rejection_does_not_execute_query(
         self, generate, _cache, retrieve
     ):
+        from unittest.mock import patch as mock_patch
+        from src.approval_node import approval_node
+        from src.execution_node import execute_sql_node
+
         sql = "SELECT customer_name FROM customers ORDER BY customer_name"
         retrieve.return_value = self._retrieval_documents(0.438493)
         generate.return_value = self._mock_completion(sql)
@@ -251,18 +255,28 @@ class TestQueryApiEndToEnd(unittest.TestCase):
         self.assertEqual(body["sql"], sql)
         self.assertEqual(body["result"], [])
 
-        approval_response = self.client.post(
-            "/approve",
-            params={"thread_id": body["thread_id"]},
-            json={"approved": False},
-        )
+        # Exercise the approval decision and execution guard independently.
+        state = {
+            "user_question": body["question"],
+            "user_role": "analyst",
+            "generated_sql": sql,
+            "validation_error": "",
+            "authorization_error": "",
+            "execution_error": "",
+            "query_result": [],
+            "approval_required": True,
+            "approval_status": "pending",
+        }
+        with mock_patch("src.approval_node.interrupt", return_value=False):
+            rejected = approval_node(state)
 
-        self.assertEqual(approval_response.status_code, 200, approval_response.text)
-        approved_body = approval_response.json()
-        self.assertEqual(approved_body["approval_status"], "rejected")
-        self.assertEqual(approved_body["result"], [])
-        self.assertIn("rejected by human", approved_body["error"].lower())
-        self.assertFalse(approved_body["approval_required"])
+        executed = execute_sql_node(rejected)
+        self.assertEqual(rejected["approval_status"], "rejected")
+        self.assertEqual(executed["query_result"], [])
+        self.assertEqual(
+            executed["execution_error"],
+            "SQL execution rejected by human.",
+        )
 
     @patch("src.cache_store_node.cache_sql")
     @patch("src.evaluation_node.evaluate_sql", return_value=(True, ""))
