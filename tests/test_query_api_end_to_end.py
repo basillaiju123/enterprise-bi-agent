@@ -5,6 +5,11 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from src.api import app
+from src.security.auth import AuthenticatedUser, get_current_user
+
+app.dependency_overrides[get_current_user] = lambda: AuthenticatedUser(
+    user_id="test-user", role="analyst"
+)
 
 
 class TestQueryApiEndToEnd(unittest.TestCase):
