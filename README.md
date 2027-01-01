@@ -298,6 +298,10 @@ pip install -r requirements.txt
 
 ```dotenv
 GROQ_API_KEY=your_groq_api_key
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+# Only needed for legacy HS256 Supabase JWT signing keys:
+SUPABASE_JWT_SECRET=your_legacy_jwt_secret
+FRONTEND_ORIGINS=https://enterprise-bi-agent.vercel.app
 RAG_MIN_SEMANTIC_SCORE=0.302452
 LANGFUSE_PUBLIC_KEY=your_langfuse_public_key
 LANGFUSE_SECRET_KEY=your_langfuse_secret_key
@@ -325,6 +329,8 @@ Create `frontend/.env.local`:
 
 ```dotenv
 VITE_API_BASE_URL=http://localhost:8000
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_ANON_KEY=your_supabase_publishable_or_anon_key
 ```
 
 Start the Vite development server:
@@ -395,6 +401,15 @@ The latest recorded local full-suite run completed with **398 passed and 3 subte
 GitHub Actions runs on pushes and pull requests. The workflow installs dependencies, runs tests, and builds the Docker image.
 
 ## Security Notes and Limitations
+
+Authentication and authorization:
+- Supabase access tokens are verified by the backend.
+- Roles are read only from trusted JWT app_metadata.role; absent or invalid roles default to viewer.
+- The API ignores client-supplied role values.
+- Approval threads are bound to the authenticated Supabase user and cannot be resumed by another user.
+- Configure SUPABASE_URL on Render and VITE_SUPABASE_URL plus VITE_SUPABASE_ANON_KEY on Vercel before enabling the authenticated UI.
+- Assign roles through trusted Supabase Admin tooling by setting app_metadata.role to admin, analyst, or viewer. Never put authorization roles in user_metadata.
+- Existing approval threads created before this ownership feature will not be resumable through the new API.
 
 Current protections include:
 - Read-only SQL enforcement through SQL parsing and validation.
