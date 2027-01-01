@@ -1,3 +1,4 @@
+import os
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
@@ -18,14 +19,22 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# Allow the separately hosted portfolio frontend to call this API.
-# Restrict origins with FRONTEND_ORIGIN when deploying beyond a public demo.
+# Restrict browser access to explicitly configured frontend origins.
+# Set FRONTEND_ORIGINS to a comma-separated list for preview/custom domains.
+_frontend_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "FRONTEND_ORIGINS",
+        "https://enterprise-bi-agent.vercel.app",
+    ).split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_frontend_origins,
     allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
 
 
