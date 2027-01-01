@@ -1,13 +1,14 @@
 import os
+import sqlite3
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from langgraph.types import Command
 
 from src.graph import graph
-from src.security.rbac import validate_role
+from src.security.auth import AuthenticatedUser, get_current_user
 from src.graph_routing import get_query_status
 from src.guardrails.intent import is_destructive_request
 from src.guardrails.input_security import is_sql_injection_attempt
@@ -38,13 +39,48 @@ app.add_middleware(
 )
 
 
+
+_THREAD_OWNERS_DB = os.getenv("THREAD_OWNERS_DB", "data/thread_owners.sqlite")
+
+
+def _init_thread_owners() -> None:
+    with sqlite3.connect(_THREAD_OWNERS_DB) as connection:
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS thread_owners (
+                thread_id TEXT PRIMARY KEY,
+                user_id TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
+
+
+def _register_thread_owner(thread_id: str, user_id: str) -> None:
+    _init_thread_owners()
+    with sqlite3.connect(_THREAD_OWNERS_DB) as connection:
+        connection.execute(
+            "INSERT INTO thread_owners (thread_id, user_id) VALUES (?, ?)",
+            (thread_id, user_id),
+        )
+
+
+def _user_owns_thread(thread_id: str, user_id: str) -> bool:
+    _init_thread_owners()
+    with sqlite3.connect(_THREAD_OWNERS_DB) as connection:
+        row = connection.execute(
+            "SELECT 1 FROM thread_owners WHERE thread_id = ? AND user_id = ?",
+            (thread_id, user_id),
+        ).fetchone()
+    return row is not None
+
+
 # ---------------------------------------------------------
 # Request / Response Models
 # ---------------------------------------------------------
 
 class QueryRequest(BaseModel):
     question: str
-    role: str = "analyst"
 
 
 class QueryResponse(BaseModel):
@@ -112,18 +148,15 @@ def health():
 # ---------------------------------------------------------
 
 @app.post("/query", response_model=QueryResponse)
-def query_database(request: QueryRequest):
+def query_database(
+    request: QueryRequest,
+    current_user: AuthenticatedUser = Depends(get_current_user),
+):
 
     if not request.question.strip():
         raise HTTPException(
             status_code=400,
             detail="Question cannot be empty.",
-        )
-
-    if not validate_role(request.role):
-        raise HTTPException(
-            status_code=400,
-            detail=f"Invalid role: {request.role}",
         )
 
     # Reject recognizable SQL-injection payloads before cache lookup or LLM generation.
@@ -171,7 +204,7 @@ def query_database(request: QueryRequest):
 
         initial_state = {
             "user_question": request.question,
-            "user_role": request.role,
+            "user_role": current_user.role,
             "schema_context": "",
             "generated_sql": "",
             "validation_error": "",
@@ -197,6 +230,8 @@ def query_database(request: QueryRequest):
         # -------------------------------------------------
 
         thread_id = str(uuid4())
+
+        _register_thread_owner(thread_id, current_user.user_id)
 
         config = {
             "configurable": {
@@ -258,7 +293,11 @@ def query_database(request: QueryRequest):
 def approve_query(
     thread_id: str,
     request: ApprovalRequest,
+    current_user: AuthenticatedUser = Depends(get_current_user),
 ):
+
+    if not _user_owns_thread(thread_id, current_user.user_id):
+        raise HTTPException(status_code=404, detail="Approval thread not found.")
 
     try:
 
