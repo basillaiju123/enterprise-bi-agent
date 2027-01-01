@@ -165,6 +165,17 @@ class TestQueryApiEndToEnd(unittest.TestCase):
         generate.assert_called_once()
 
 
+    def test_approval_required_is_false_after_rejection(self):
+        from src.api import app
+        from fastapi.testclient import TestClient
+
+        client = TestClient(app)
+        # The response helper is exercised with a terminal rejected state.
+        from src.api import _approval_is_required
+        self.assertFalse(_approval_is_required("rejected", True))
+        self.assertFalse(_approval_is_required("approved", True))
+        self.assertTrue(_approval_is_required("pending", True))
+
     def test_public_response_hides_sql_for_unauthorized_query(self):
         from src.api import _public_query_sql
 
