@@ -127,7 +127,7 @@ class TestQueryApiEndToEnd(unittest.TestCase):
         self.assertEqual(body["status"], "rejected")
         self.assertEqual(body["sql"], "")
         self.assertEqual(body["result"], [])
-        self.assertEqual(body["error"], refusal)
+        self.assertEqual(body["error"], "The model declined to generate SQL for this request.")
         self.assertFalse(body["approval_required"])
         self.assertEqual(body["approval_status"], "not_required")
         generate.assert_not_called()
@@ -163,6 +163,38 @@ class TestQueryApiEndToEnd(unittest.TestCase):
         self.assertEqual(body["approval_status"], "not_required")
         self.assertEqual(body["retries"], 0)
         generate.assert_called_once()
+
+
+    def test_public_response_hides_sql_for_unauthorized_query(self):
+        from src.api import _public_query_sql
+
+        result = {
+            "generated_sql": "SELECT * FROM orders;",
+            "authorization_error": "Role 'viewer' is not authorized to access: orders",
+        }
+        self.assertEqual(_public_query_sql(result), "")
+
+    def test_public_response_keeps_sql_for_authorized_query(self):
+        from src.api import _public_query_sql
+
+        result = {
+            "generated_sql": "SELECT * FROM customers;",
+            "authorization_error": "",
+        }
+        self.assertEqual(_public_query_sql(result), "SELECT * FROM customers;")
+
+    def test_public_refusal_message_is_encoding_safe(self):
+        from src.api import _public_query_error
+
+        result = {
+            "generation_refusal": True,
+            "refusal_message": "Iâ€™m sorry, but I canâ€™t help with that.",
+        }
+        self.assertEqual(
+            _public_query_error(result),
+            "The model declined to generate SQL for this request.",
+        )
+
 
 
 if __name__ == "__main__":
