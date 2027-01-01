@@ -54,6 +54,26 @@ class QueryResponse(BaseModel):
 class ApprovalRequest(BaseModel):
     approved: bool
 
+def _public_query_sql(result: dict) -> str:
+    """Do not disclose generated SQL when authorization rejects a request."""
+    if result.get("authorization_error"):
+        return ""
+    return result.get("generated_sql", "")
+
+
+def _public_query_error(result: dict) -> str:
+    """Return stable UTF-8-safe messages for refusal and authorization states."""
+    if result.get("generation_refusal"):
+        return "The model declined to generate SQL for this request."
+    return (
+        result.get("authorization_error", "")
+        or result.get("execution_error", "")
+        or result.get("validation_error", "")
+        or result.get("retrieval_error", "")
+        or result.get("refusal_message", "")
+    )
+
+
 
 # ---------------------------------------------------------
 # Root Endpoint
@@ -183,13 +203,7 @@ def query_database(request: QueryRequest):
         # Error Handling
         # -------------------------------------------------
 
-        error = (
-            result.get("authorization_error", "")
-            or result.get("execution_error", "")
-            or result.get("validation_error", "")
-            or result.get("retrieval_error", "")
-            or result.get("refusal_message", "")
-        )
+        error = _public_query_error(result)
 
         # -------------------------------------------------
         # API Response
@@ -198,7 +212,7 @@ def query_database(request: QueryRequest):
         return {
             "question": request.question,
             "status": get_query_status(result),
-            "sql": result.get("generated_sql", ""),
+            "sql": _public_query_sql(result),
             "result": result.get("query_result", []),
             "error": error,
             "retries": result.get("retry_count", 0),
@@ -249,11 +263,7 @@ def approve_query(
         # Error Handling
         # -------------------------------------------------
 
-        error = (
-            result.get("authorization_error", "")
-            or result.get("execution_error", "")
-            or result.get("validation_error", "")
-        )
+        error = _public_query_error(result)
 
         # -------------------------------------------------
         # Approval Response
@@ -261,10 +271,7 @@ def approve_query(
 
         return {
             "thread_id": thread_id,
-            "sql": result.get(
-                "generated_sql",
-                "",
-            ),
+            "sql": _public_query_sql(result),
             "result": result.get(
                 "query_result",
                 [],
