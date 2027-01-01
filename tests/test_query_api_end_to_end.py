@@ -158,7 +158,7 @@ class TestQueryApiEndToEnd(unittest.TestCase):
         self.assertEqual(body["status"], "rejected")
         self.assertEqual(body["sql"], "")
         self.assertEqual(body["result"], [])
-        self.assertEqual(body["error"], refusal)
+        self.assertEqual(body["error"], "The model declined to generate SQL for this request.")
         self.assertFalse(body["approval_required"])
         self.assertEqual(body["approval_status"], "not_required")
         self.assertEqual(body["retries"], 0)
