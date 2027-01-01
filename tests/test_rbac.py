@@ -116,3 +116,41 @@ def test_validation_allows_viewer_customers_before_hitl():
 
     assert result["authorization_error"] == ""
     assert route_after_validation(result) == "approve"
+
+
+
+def test_execution_connection_is_opened_read_only(monkeypatch):
+    import src.execution_node as execution
+
+    calls = []
+    class FakeCursor:
+        description = [("customer_name",)]
+        def fetchall(self):
+            return [("Alice",)]
+
+    class FakeConnection:
+        def execute(self, sql):
+            return FakeCursor()
+        def close(self):
+            pass
+
+    def fake_connect(path, read_only=False):
+        calls.append((path, read_only))
+        return FakeConnection()
+
+    monkeypatch.setattr(execution.duckdb, "connect", fake_connect)
+    state = {
+        "user_question": "Show customers",
+        "user_role": "analyst",
+        "generated_sql": "SELECT customer_name FROM customers;",
+        "validation_error": "",
+        "authorization_error": "",
+        "execution_error": "",
+        "query_result": [],
+        "retry_count": 0,
+        "expected_result": [],
+        "evaluation_mode": False,
+    }
+    result = execution.execute_sql_node(state)
+    assert result["query_result"] == [("Alice",)]
+    assert calls == [(execution.DB_PATH, True)]
