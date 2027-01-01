@@ -282,9 +282,8 @@ def approve_query(
                 "",
             ),
             "approval_required": (
-            False
-            if result.get("approval_status") == "approved"
-            else result.get("approval_required", False)
+                result.get("approval_status") not in ("approved", "rejected")
+                and result.get("approval_required", False)
             ),
             "retries": result.get(
                 "retry_count",
