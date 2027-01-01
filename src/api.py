@@ -61,6 +61,11 @@ def _public_query_sql(result: dict) -> str:
     return result.get("generated_sql", "")
 
 
+def _approval_is_required(status: str, required: bool) -> bool:
+    """A terminal approval decision no longer requires user action."""
+    return required and status not in ("approved", "rejected")
+
+
 def _public_query_error(result: dict) -> str:
     """Return stable UTF-8-safe messages for refusal and authorization states."""
     if result.get("generation_refusal"):
@@ -281,9 +286,9 @@ def approve_query(
                 "approval_status",
                 "",
             ),
-            "approval_required": (
-                result.get("approval_status") not in ("approved", "rejected")
-                and result.get("approval_required", False)
+            "approval_required": _approval_is_required(
+                result.get("approval_status", ""),
+                result.get("approval_required", False),
             ),
             "retries": result.get(
                 "retry_count",
