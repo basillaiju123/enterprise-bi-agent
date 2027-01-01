@@ -13,7 +13,8 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "recharts": "^2.15.0",
-    "three": "^0.180.0"
+    "three": "^0.180.0",
+    "@clerk/react": "^6.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
