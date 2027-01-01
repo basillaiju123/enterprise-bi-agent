@@ -196,6 +196,113 @@ class TestQueryApiEndToEnd(unittest.TestCase):
         )
 
 
+    @patch("src.knowledge_node.retrieve_knowledge")
+    @patch("src.cache_node.get_cached_sql")
+    def test_cached_tautological_sql_is_rejected_before_approval_or_execution(
+        self, cached_sql, retrieve
+    ):
+        cached_sql.return_value = (
+            "SELECT customer_name FROM customers "
+            "WHERE country = 'India' OR 1 = 1"
+        )
+        retrieve.return_value = self._retrieval_documents(0.438493)
+
+        response = self.client.post(
+            "/query",
+            json={
+                "question": "Show customer names in India.",
+                "role": "analyst",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        body = response.json()
+        self.assertTrue(body["cache_hit"])
+        self.assertEqual(body["status"], "rejected")
+        self.assertEqual(body["sql"], "")
+        self.assertEqual(body["result"], [])
+        self.assertIn("Potential SQL injection detected:", body["error"])
+        self.assertFalse(body["approval_required"])
+        self.assertEqual(body["approval_status"], "not_required")
+
+    @patch("src.knowledge_node.retrieve_knowledge")
+    @patch("src.cache_node.get_cached_sql", return_value=None)
+    @patch("src.nodes._generate_with_rate_limit_retry")
+    def test_hitl_rejection_does_not_execute_query(
+        self, generate, _cache, retrieve
+    ):
+        sql = "SELECT customer_name FROM customers ORDER BY customer_name"
+        retrieve.return_value = self._retrieval_documents(0.438493)
+        generate.return_value = self._mock_completion(sql)
+
+        response = self.client.post(
+            "/query",
+            json={
+                "question": "List customer names.",
+                "role": "analyst",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        body = response.json()
+        self.assertEqual(body["status"], "awaiting_approval")
+        self.assertTrue(body["approval_required"])
+        self.assertEqual(body["approval_status"], "pending")
+        self.assertEqual(body["sql"], sql)
+        self.assertEqual(body["result"], [])
+
+        approval_response = self.client.post(
+            "/approve",
+            params={"thread_id": body["thread_id"]},
+            json={"approved": False},
+        )
+
+        self.assertEqual(approval_response.status_code, 200, approval_response.text)
+        approved_body = approval_response.json()
+        self.assertEqual(approved_body["approval_status"], "rejected")
+        self.assertEqual(approved_body["result"], [])
+        self.assertIn("rejected by human", approved_body["error"].lower())
+        self.assertFalse(approved_body["approval_required"])
+
+    @patch("src.cache_store_node.cache_sql")
+    @patch("src.evaluation_node.evaluate_sql", return_value=(True, ""))
+    @patch("src.nodes._generate_with_rate_limit_retry")
+    @patch("src.knowledge_node.retrieve_knowledge")
+    @patch("src.cache_node.get_cached_sql", return_value=None)
+    def test_hitl_approval_allows_valid_query_to_execute(
+        self, _cache, retrieve, generate, _judge, _store
+    ):
+        sql = "SELECT customer_name FROM customers ORDER BY customer_name"
+        retrieve.return_value = self._retrieval_documents(0.438493)
+        generate.return_value = self._mock_completion(sql)
+
+        response = self.client.post(
+            "/query",
+            json={
+                "question": "List customer names.",
+                "role": "analyst",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200, response.text)
+        body = response.json()
+        self.assertEqual(body["status"], "awaiting_approval")
+        self.assertTrue(body["approval_required"])
+
+        approval_response = self.client.post(
+            "/approve",
+            params={"thread_id": body["thread_id"]},
+            json={"approved": True},
+        )
+
+        self.assertEqual(approval_response.status_code, 200, approval_response.text)
+        approved_body = approval_response.json()
+        self.assertEqual(approved_body["approval_status"], "approved")
+        self.assertFalse(approved_body["approval_required"])
+        self.assertTrue(approved_body["result"])
+        self.assertEqual(approved_body["error"], "")
+
+
 
 if __name__ == "__main__":
     unittest.main()
