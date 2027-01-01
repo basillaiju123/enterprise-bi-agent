@@ -44,7 +44,7 @@ def execute_sql_node(state: AgentState) -> AgentState:
             "execution_error": "",
         }
 
-    con = duckdb.connect(DB_PATH)
+    con = duckdb.connect(DB_PATH, read_only=True)
 
     try:
         cursor = con.execute(sql)
