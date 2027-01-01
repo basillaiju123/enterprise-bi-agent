@@ -4,12 +4,16 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.api import app
+from src.security.auth import AuthenticatedUser, get_current_user
+
+app.dependency_overrides[get_current_user] = lambda: AuthenticatedUser(
+    user_id="benchmark-user", role="analyst"
+)
 
 client = TestClient(app)
 
 
-@pytest.mark.parametrize("role", ["admin", "analyst", "viewer"])
-def test_query_accepts_each_supported_role(monkeypatch, role):
+def test_query_ignores_client_supplied_role_and_uses_trusted_identity(monkeypatch):
     captured = {}
 
     def fake_invoke(state, config=None):
@@ -17,10 +21,13 @@ def test_query_accepts_each_supported_role(monkeypatch, role):
         return {"generated_sql": "SELECT 1", "query_result": [(1,)]}
 
     monkeypatch.setattr("src.api.graph.invoke", fake_invoke)
-    response = client.post("/query", json={"question": "Return one", "role": role})
+    response = client.post(
+        "/query",
+        json={"question": "Return one", "role": "admin"},
+    )
 
     assert response.status_code == 200
-    assert captured["state"]["user_role"] == role
+    assert captured["state"]["user_role"] == "analyst"
     assert response.json()["result"] == [[1]]
 
 
@@ -35,15 +42,20 @@ def test_query_rejects_blank_questions(monkeypatch, question):
     assert response.json()["detail"] == "Question cannot be empty."
 
 
-@pytest.mark.parametrize("role", ["guest", "Viewer", ""])
-def test_query_rejects_unsupported_roles(monkeypatch, role):
-    monkeypatch.setattr(
-        "src.api.graph.invoke",
-        lambda *args, **kwargs: pytest.fail("Graph must not run for invalid role"),
+def test_query_ignores_invalid_client_supplied_role(monkeypatch):
+    captured = {}
+
+    def fake_invoke(state, config=None):
+        captured["role"] = state["user_role"]
+        return {"generated_sql": "SELECT 1"}
+
+    monkeypatch.setattr("src.api.graph.invoke", fake_invoke)
+    response = client.post(
+        "/query",
+        json={"question": "Show customers", "role": "superuser"},
     )
-    response = client.post("/query", json={"question": "Show customers", "role": role})
-    assert response.status_code == 400
-    assert response.json()["detail"] == f"Invalid role: {role}"
+    assert response.status_code == 200
+    assert captured["role"] == "analyst"
 
 
 @pytest.mark.parametrize(
@@ -142,6 +154,7 @@ def test_approval_endpoint_resumes_with_boolean(monkeypatch, approved):
         }
 
     monkeypatch.setattr("src.api.graph.invoke", fake_invoke)
+    monkeypatch.setattr("src.api._user_owns_thread", lambda thread_id, user_id: True)
     response = client.post(
         "/approve?thread_id=benchmark-thread",
         json={"approved": approved},
@@ -158,6 +171,7 @@ def test_approval_endpoint_handles_graph_exception(monkeypatch):
         raise RuntimeError("resume failed")
 
     monkeypatch.setattr("src.api.graph.invoke", fail)
+    monkeypatch.setattr("src.api._user_owns_thread", lambda thread_id, user_id: True)
     response = client.post(
         "/approve?thread_id=benchmark-thread",
         json={"approved": True},
@@ -180,7 +194,7 @@ def test_approval_rejects_non_boolean_value():
     assert response.status_code == 422
 
 
-def test_query_defaults_role_to_analyst(monkeypatch):
+def test_query_uses_server_assigned_role(monkeypatch):
     captured = {}
 
     def fake_invoke(state, config=None):
